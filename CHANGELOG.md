@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Parideboy/macrofactor-patches/compare/v1.1.1...v1.2.0) (2026-11-29)
+
+### ✨ New Features
+
+* **radarbot:** premium unlock patch for Radarbot 9.35.29 (root mount, preview) ([ebdd18f](https://github.com/Parideboy/macrofactor-patches/commit/ebdd18f70800b734448f46ab9c9f55011b0412a3))
+
 ## [1.1.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.1.0...v1.1.1) (2026-11-27)
 
 ### 🐛 Bug Fixes

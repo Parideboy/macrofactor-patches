@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-27T15:18:50",
-  "description": "## [1.1.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.1.0...v1.1.1) (2026-11-27)\n\n### 🐛 Bug Fixes\n\n* **macrofactor:** resolve the signature spoof by shape and merge the duplicate premium patches ([9177518](https://github.com/Parideboy/macrofactor-patches/commit/9177518c9b1bf384d83b712b1706a3d29cdee50e))",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.1.1/patches-1.1.1.mpp",
+  "created_at": "2026-11-29T01:17:29",
+  "description": "## [1.2.0](https://github.com/Parideboy/macrofactor-patches/compare/v1.1.1...v1.2.0) (2026-11-29)\n\n### ✨ New Features\n\n* **radarbot:** premium unlock patch for Radarbot 9.35.29 (root mount, preview) ([ebdd18f](https://github.com/Parideboy/macrofactor-patches/commit/ebdd18f70800b734448f46ab9c9f55011b0412a3))",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.1"
+  "version": "1.2.0"
 }
