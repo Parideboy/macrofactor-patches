@@ -53,32 +53,6 @@
       "options": []
     },
     {
-      "name": "Unlock Premium (Root)",
-      "description": "Unlocks all premium features. Requires root: the patched build must be mounted over the genuine Play-signed install — a re-signed sideload will not work.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.vialsoft.radarbot_free",
-          "name": "Radarbot",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#1B5E20",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "9.35.29",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Unlock Pro",
       "description": "Reports an active RevenueCat entitlement to the Flutter layer, unlocking the Pro surfaces the app computes on-device (Pro badge, paywall bypass, report customization). Pro work executed by Targapp's backend (AI report compilation, revision requests) still requires a real subscription.",
       "default": true,
