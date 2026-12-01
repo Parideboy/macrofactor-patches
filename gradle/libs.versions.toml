@@ -7,7 +7,7 @@ arsc-lib = "9b742c412d"
 smali = "4220ae75f7"
 gson = "2.15.0"
 morphe-patches-library = "2.1.0"
-json = "20240303"
+json = "20260814"
 junit5 = "5.11.4"
 
 [libraries]
