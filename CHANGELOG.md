@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/Parideboy/macrofactor-patches/compare/v1.3.2...v1.4.0) (2026-12-02)
+
+### ✨ New Features
+
+* **radarbot:** remove the Radarbot patch ([8e87728](https://github.com/Parideboy/macrofactor-patches/commit/8e877283167af9637e2f5b63b8b85f2b5de1fd78))
+
 ## [1.3.2](https://github.com/Parideboy/macrofactor-patches/compare/v1.3.1...v1.3.2) (2026-12-02)
 
 ### 🐛 Bug Fixes
