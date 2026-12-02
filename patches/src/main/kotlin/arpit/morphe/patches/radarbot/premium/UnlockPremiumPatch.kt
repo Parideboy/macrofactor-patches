@@ -44,8 +44,9 @@ val unlockPremiumPatch = bytecodePatch(
             "j" to PremiumAnyFlagFingerprint,
         ).map { (name, fingerprint) ->
             fingerprint.matchOrNull()?.method ?: throw PatchException(
-                "Premium getter $name() not found — unsupported Radarbot build. Only " +
-                    "9.35.9 is supported; 9.35.29 is PairIP-shielded and cannot be patched."
+                "Premium getter $name() not found — unrecognised Radarbot build. Supported: " +
+                    "9.35.9 (versionCode 428), both variants. Not supported: 9.35.29+, which is " +
+                    "PairIP-shielded and cannot be patched."
             )
         }
 

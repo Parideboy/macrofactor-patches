@@ -2,7 +2,6 @@ package arpit.morphe.patches.radarbot.premium
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.literal
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -29,9 +28,10 @@ import com.android.tools.smali.dexlib2.Opcode
  *   const/4 v5, 0x6
  * ```
  *
- * Filters pin the shape, not the name: an `sget-object` of a boolean array in a no-arg
- * static boolean getter, disambiguated by a literal only that getter uses (`0x5` for `h`,
- * `0x6` for `j`) — so a rename cannot make the patch hit the wrong method.
+ * Filters pin the shape only: an `sget-object` of a boolean array in a no-arg static boolean
+ * getter. Do NOT filter on literals (`0x5`/`0x6`) — Play's 9.35.9 build (versionCode 428,
+ * `br/w` in classes5.dex) has the same getters without those constants, so a literal filter
+ * rejects a valid build. `h`/`j` are the only no-arg static boolean getters in `br/w`.
  */
 object PremiumFlagsFingerprint : Fingerprint(
     definingClass = "Lbr/w;",
@@ -41,8 +41,6 @@ object PremiumFlagsFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(
         fieldAccess(opcode = Opcode.SGET_OBJECT),
-        literal(0x2),
-        literal(0x5),
     ),
 )
 
@@ -55,6 +53,5 @@ object PremiumAnyFlagFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(
         fieldAccess(opcode = Opcode.SGET_OBJECT),
-        literal(0x6),
     ),
 )
