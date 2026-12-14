@@ -48,10 +48,10 @@ object DriveStats {
     )
 
     @JvmStatic
-    fun json(context: Context): String = try {
+    fun json(context: Context, period: Any?): String = try {
         val zone = ZoneId.systemDefault()
         val drives = load(context, zone)
-        val payload = render(drives, zone)
+        val payload = render(drives, zone, (period as? Enum<*>)?.ordinal ?: 3)
         runCatching { File(context.filesDir, "stats_probe.json").writeText(payload) }
         android.util.Log.i(
             TAG,
@@ -157,8 +157,17 @@ object DriveStats {
         return 2 * EARTH_RADIUS_M * asin(min(1.0, sqrt(a)))
     }
 
-    private fun render(drives: List<Drive>, zone: ZoneId): String {
+    private fun render(drives: List<Drive>, zone: ZoneId, period: Int = 3): String {
         val today = LocalDate.now(zone)
+        // The app keeps a stored payload only when its `from` is exactly the first day of the
+        // period being asked for; anything else is swapped for an all-zero copy before rendering.
+        val earliest = drives.minOfOrNull { LocalDateTime.ofInstant(it.start, zone).toLocalDate() }
+        val start = when (period) {
+            0 -> today.with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+            1 -> today.withDayOfMonth(1)
+            2 -> today.withDayOfYear(1)
+            else -> earliest ?: today
+        }
         val byDay = HashMap<LocalDate, Double>()
         val byWeek = HashMap<Int, Double>()
         val byMonth = HashMap<Int, Double>()
@@ -200,7 +209,7 @@ object DriveStats {
             """{"meters":$meters,"seconds":$seconds,"date":"${date.format(DAY)}","driveID":"$id","shape":null}"""
 
         return buildString(4096) {
-            append("""{"from":"${(byDay.keys.minOrNull() ?: today).format(DAY)}"""")
+            append("""{"from":"${start.format(DAY)}"""")
             append(""","to":"${today.format(DAY)}","today":"${today.format(DAY)}","firstDay":null,""")
             append(""""joinedAt":${drives.firstOrNull()?.start?.epochSecond ?: 0},""")
             append(""""meters":$totalMeters,"seconds":$totalSeconds,"drives":${drives.size},""")
