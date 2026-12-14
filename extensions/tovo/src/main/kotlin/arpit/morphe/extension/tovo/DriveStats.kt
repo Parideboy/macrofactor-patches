@@ -222,11 +222,13 @@ object DriveStats {
             (byDay[today.minusDays(back.toLong())] ?: 0.0).let { if (it > 0.0) "true" else "false" }
         }
         fun best(meters: Double, seconds: Double, date: LocalDate, id: String) =
-            """{"meters":$meters,"seconds":$seconds,"date":"${date.format(DAY)}","driveID":"$id","shape":null}"""
+            """{"meters":$meters,"seconds":$seconds,"date":"${date.format(DAY)}","driveID":"$id","shape":[]}"""
 
         return buildString(4096) {
             append("""{"from":"${start.format(DAY)}"""")
-            append(""","to":"${today.format(DAY)}","today":"${today.format(DAY)}","firstDay":null,""")
+            // `firstDay` and `joinedAt` have no default in the serializer: a null there makes the
+            // whole object fail to deserialize and the entry is dropped from the cache.
+            append(""","to":"${today.format(DAY)}","today":"${today.format(DAY)}","firstDay":"${(start).format(DAY)}",""")
             append(""""joinedAt":${drives.firstOrNull()?.start?.epochSecond ?: 0},""")
             append(""""meters":$totalMeters,"seconds":$totalSeconds,"drives":${drives.size},""")
             append(""""daysDriven":${byDay.size},"nightDrives":$night,""")
