@@ -2,6 +2,18 @@
 
 ### 🐛 Bug Fixes
 
+* **tovo:** force the server Pro flag the app actually gates on ([24d0995](https://github.com/Parideboy/macrofactor-patches/commit/24d099514ce7f084c50ea1a266a37edbcdd06971))
+* **tovo:** unlock the placements that go through the paywall helper ([26e5bd5](https://github.com/Parideboy/macrofactor-patches/commit/26e5bd5e20ed9c309557d17eab2138b73531ad6b))
+
+### ✨ New Features
+
+* **release:** publish dev as a pre-release channel ([720dfa4](https://github.com/Parideboy/macrofactor-patches/commit/720dfa4211aff00fa08375f57fd9d82c49b63ba5))
+* **tovo:** add Unlock Pro patch anchored on Superwall's isActive() ([c77c5ca](https://github.com/Parideboy/macrofactor-patches/commit/c77c5caa0f0c03c7e6075bee3bd368314ef77f7a))
+
+## [1.6.0-dev.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
 * **tovo:** unlock the placements that go through the paywall helper ([26e5bd5](https://github.com/Parideboy/macrofactor-patches/commit/26e5bd5e20ed9c309557d17eab2138b73531ad6b))
 
 ### ✨ New Features
