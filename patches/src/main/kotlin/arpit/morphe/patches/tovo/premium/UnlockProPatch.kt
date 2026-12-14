@@ -1,15 +1,10 @@
 package arpit.morphe.patches.tovo.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import arpit.morphe.patches.tovo.shared.COMPATIBILITY_TOVO
 import arpit.morphe.util.addInstructionsAtLabel
-import com.android.tools.smali.dexlib2.Opcode
-
-private const val STATS_UNLOCK_CLASS = "Larpit/morphe/extension/tovo/StatsUnlock;"
 
 /**
  * Unlocks Tovo Pro.
@@ -47,8 +42,6 @@ val unlockProPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TOVO)
-
-    dependsOn(sharedExtensionPatch("tovo"))
 
     execute {
         // `const/4 p0, 0x1` reuses the receiver register, so the method keeps its `.locals 0`
@@ -95,22 +88,5 @@ val unlockProPatch = bytecodePatch(
         // keeps the rest of the body (prefs write, flow emission, timers) intact.
         ServerProSyncFingerprint.method.addInstructionsAtLabel(0, "const/4 p0, 0x1")
 
-        // Statistiche: the backend names the six dashboards in `locked` and nulls their fields, so
-        // the cards have nothing to draw. Seed the aggregates in the constructor and let the
-        // extension fill whatever is still null once the field assignments are done.
-        val constructors = (ServerStatsDeserializeCtorFingerprint.matchAll() +
-            ServerStatsPrimaryCtorFingerprint.matchAll()).map { it.method }
-        if (constructors.isEmpty()) {
-            throw PatchException("ServerStats model constructor not found")
-        }
-        constructors.forEach { method ->
-            val returnVoid = method.implementation!!.instructions
-                .indexOfLast { it.opcode == Opcode.RETURN_VOID }
-            if (returnVoid < 0) throw PatchException("${method.name} has no return-void")
-            method.addInstructions(
-                returnVoid,
-                "invoke-static {p0}, $STATS_UNLOCK_CLASS->fill(Ljava/lang/Object;)V",
-            )
-        }
     }
 }
