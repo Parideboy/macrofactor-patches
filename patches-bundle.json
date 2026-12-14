@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T17:17:54",
-  "description": "## [1.6.0-dev.3](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** force the server Pro flag the app actually gates on ([24d0995](https://github.com/Parideboy/macrofactor-patches/commit/24d099514ce7f084c50ea1a266a37edbcdd06971))",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.3/patches-1.6.0-dev.3.mpp",
+  "created_at": "2026-12-14T19:05:00",
+  "description": "## [1.6.0-dev.4](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** unlock the six Statistiche dashboards\n",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.4/patches-1.6.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.3"
+  "version": "1.6.0-dev.4"
 }
