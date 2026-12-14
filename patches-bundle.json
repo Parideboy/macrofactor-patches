@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T20:20:00",
-  "description": "## [1.6.0-dev.6](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.5...v1.6.0-dev.6) (2026-12-14)\n\n### 🚀 Features\n\n* **tovo:** seed the Statistiche dashboards with a riding history, since the backend nulls their fields for free accounts\n",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.6/patches-1.6.0-dev.6.mpp",
+  "created_at": "2026-12-14T20:45:00",
+  "description": "## [1.6.0-dev.7](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.6...v1.6.0-dev.7) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** list the 2.0.3 target as stable so Manager shows the patch\n",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.7/patches-1.6.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.6"
+  "version": "1.6.0-dev.7"
 }
