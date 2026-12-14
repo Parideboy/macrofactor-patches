@@ -186,6 +186,13 @@ val unlockProPatch = bytecodePatch(
         } ?: throw PatchException("stats accessor no longer compares the payload against the period")
         val resultRegister = (periodInstructions[resultIndex] as OneRegisterInstruction).registerA
         forPeriod.replaceInstructions(resultIndex, "const/4 v$resultRegister, 0x1")
+        forPeriod.addInstructionsAtLabel(
+            0,
+            """
+                move-object/from16 v0, p0
+                invoke-static {v0}, Larpit/morphe/extension/tovo/DriveStats;->probeMap(Ljava/lang/Object;)V
+            """.trimIndent(),
+        )
 
     }
 }

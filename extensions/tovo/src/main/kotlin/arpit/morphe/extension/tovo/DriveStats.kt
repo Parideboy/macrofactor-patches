@@ -55,7 +55,8 @@ object DriveStats {
         runCatching { File(context.filesDir, "stats_probe.json").writeText(payload) }
         android.util.Log.i(
             TAG,
-            "drives=${drives.size} meters=${drives.sumOf { it.meters }} bytes=${payload.length}",
+            "drives=${drives.size} period=$period meters=${drives.sumOf { it.meters }} " +
+                "bytes=${payload.length}",
         )
         payload
     } catch (t: Throwable) {
@@ -65,6 +66,21 @@ object DriveStats {
     }
 
     private const val TAG = "TovoStats"
+
+    /** Dumps the stats state the accessor reads, to tell a wiped map from a rejected payload. */
+    @JvmStatic
+    fun probeMap(period: Any?) {
+        val ordinal = (period as? Enum<*>)?.ordinal
+        val state = runCatching {
+            val holder = Class.forName("fi6").getDeclaredField("b").apply { isAccessible = true }.get(null)
+            holder?.javaClass?.getMethod("getValue")?.invoke(holder) as? Map<*, *>
+        }.getOrElse { null }
+        val keys = state?.entries?.joinToString(",") { (key, value) ->
+            val name = (key as? Enum<*>)?.ordinal?.toString() ?: "?"
+            "$name=${if (value == null) "null" else "set"}"
+        }
+        android.util.Log.i(TAG, "state period=$ordinal size=${state?.size} [$keys]")
+    }
 
     /** Logs what the renderer actually receives, so a rejected payload is visible in logcat. */
     @JvmStatic
