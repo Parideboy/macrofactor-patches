@@ -130,7 +130,13 @@ val unlockProPatch = bytecodePatch(
         // The card layout decides between the locked and the unlocked variant from this boolean,
         // which the screen fills from the account's Pro state; clearing it keeps the cards visible
         // even while the payload is still the free-account one.
-        StatsSectionsFingerprint.method.addInstructionsAtLabel(0, "const p3, 0x0")
+        StatsSectionsFingerprint.method.addInstructionsAtLabel(
+            0,
+            """
+                const p3, 0x0
+                invoke-static {p2}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
+            """.trimIndent(),
+        )
 
         // The backend refresh publishes the free-account payload into the same state the cards
         // read, overwriting the seeded one a moment after startup. Dropping the merge leaves the

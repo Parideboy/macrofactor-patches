@@ -52,6 +52,7 @@ object DriveStats {
         val zone = ZoneId.systemDefault()
         val drives = load(context, zone)
         val payload = render(drives, zone)
+        runCatching { File(context.filesDir, "stats_probe.json").writeText(payload) }
         android.util.Log.i(
             TAG,
             "drives=${drives.size} meters=${drives.sumOf { it.meters }} bytes=${payload.length}",
@@ -64,6 +65,24 @@ object DriveStats {
     }
 
     private const val TAG = "TovoStats"
+
+    /** Logs what the renderer actually receives, so a rejected payload is visible in logcat. */
+    @JvmStatic
+    fun probe(stats: Any?) {
+        if (stats == null) {
+            android.util.Log.i(TAG, "render stats=null")
+            return
+        }
+        val fields = listOf("a", "b", "c", "f", "g", "h", "i", "q", "r", "v", "w", "x", "y", "z", "F")
+        val values = fields.joinToString(" ") { name ->
+            val value = runCatching {
+                stats.javaClass.getField(name).get(stats)
+            }.getOrElse { "?" }
+            val shown = if (value is Collection<*>) "size=${value.size}" else "$value"
+            "$name=$shown"
+        }
+        android.util.Log.i(TAG, "render ${stats.javaClass.simpleName} $values")
+    }
 
     private fun load(context: Context, zone: ZoneId): List<Drive> {
         val dir = File(context.filesDir, "Drives")
