@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T19:05:00",
-  "description": "## [1.6.0-dev.4](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.3...v1.6.0-dev.4) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** unlock the six Statistiche dashboards\n",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.4/patches-1.6.0-dev.4.mpp",
+  "created_at": "2026-12-14T19:40:00",
+  "description": "## [1.6.0-dev.5](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.4...v1.6.0-dev.5) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** drop the Statistiche sections hook, those dashboards are gated server-side\n",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.5/patches-1.6.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.4"
+  "version": "1.6.0-dev.5"
 }
