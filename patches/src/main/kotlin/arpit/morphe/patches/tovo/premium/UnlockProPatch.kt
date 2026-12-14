@@ -132,15 +132,22 @@ val unlockProPatch = bytecodePatch(
 
         // The deserialize call is wrapped in a `catchall` that swallows its throwable, so a payload
         // the serializer rejects fails silently. Forward it to the extension's log.
-        val exceptionRegister = instructions.indexOfFirst { it.opcode == Opcode.MOVE_EXCEPTION }
-        if (exceptionRegister >= 0) {
-            val register = (instructions[exceptionRegister] as OneRegisterInstruction).registerA
+        val exceptionIndex = instructions.indices.firstOrNull { index ->
+            instructions[index].opcode == Opcode.MOVE_EXCEPTION &&
+                (instructions.getOrNull(index + 1) as? ReferenceInstruction)
+                    ?.reference
+                    ?.toString()
+                    ?.contains("Lhs5;") == true
+        }
+        if (exceptionIndex != null) {
+            val register = (instructions[exceptionIndex] as OneRegisterInstruction).registerA
             statsLoader.addInstructions(
-                exceptionRegister + 1,
+                exceptionIndex + 1,
                 "invoke-static {v$register}, Larpit/morphe/extension/tovo/DriveStats;->logError(Ljava/lang/Throwable;)V",
             )
         }
 
+        // Confirms the seeded JSON is what the decode receives.
         // The loop has already reused `p0` for its map, so the context comes from `fi6`'s own
         // static field, which this method assigns a few instructions earlier.
         val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
@@ -151,6 +158,7 @@ val unlockProPatch = bytecodePatch(
                 sget-object v$contextRegister, Lfi6;->g:Landroid/content/Context;
                 invoke-static {v$contextRegister, v1}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/String;
                 move-result-object v$jsonRegister
+                invoke-static {v$jsonRegister}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
             """.trimIndent(),
         )
 
