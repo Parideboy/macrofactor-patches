@@ -114,6 +114,22 @@ val unlockProPatch = bytecodePatch(
                     .contains("SharedPreferences;->getString")
         } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
 
+        // Proves whether the seeded payload came back as a ServerStats at all.
+        val decodedCast = instructions.indices.firstOrNull { index ->
+            index > cachedJson &&
+                instructions[index].opcode == Opcode.CHECK_CAST &&
+                (instructions[index] as ReferenceInstruction).reference
+                    .toString()
+                    .contains("Lcom/worldexia/convoy/main/ServerStats;")
+        }
+        if (decodedCast != null) {
+            val register = (instructions[decodedCast] as OneRegisterInstruction).registerA
+            statsLoader.addInstructions(
+                decodedCast + 1,
+                "invoke-static {v$register}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V",
+            )
+        }
+
         // The deserialize call is wrapped in a `catchall` that swallows its throwable, so a payload
         // the serializer rejects fails silently. Forward it to the extension's log.
         val exceptionRegister = instructions.indexOfFirst { it.opcode == Opcode.MOVE_EXCEPTION }
