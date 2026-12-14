@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T02:25:00",
-  "description": "## [1.6.3-dev.12](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.3-dev.11...v1.6.3-dev.12) (2026-12-15)\n\n### Chores\n\n* **tovo:** log the stats state to separate a wiped map from a rejected payload\n",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.3-dev.12/patches-1.6.3-dev.12.mpp",
+  "created_at": "2026-12-15T02:45:00",
+  "description": "## [1.6.3-dev.13](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.3-dev.12...v1.6.3-dev.13) (2026-12-15)\n\n### Bug Fixes\n\n* **tovo:** give `firstDay` and `Best.shape` real values so the payload deserializes\n",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.3-dev.13/patches-1.6.3-dev.13.mpp",
   "signature_download_url": "",
-  "version": "1.6.3-dev.12"
+  "version": "1.6.3-dev.13"
 }
