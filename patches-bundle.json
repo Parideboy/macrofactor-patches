@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-14T21:45:00",
-  "description": "## [1.6.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0...v1.6.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* rebuild the bundle with its ; Manager listed 0 patches without it\n",
+  "description": "## [1.6.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0...v1.6.1) (2026-12-14)\n\n### Bug Fixes\n\n* rebuild the bundle with its classes.dex, which Manager needs to list any patch\n",
   "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.1/patches-1.6.1.mpp",
   "signature_download_url": "",
   "version": "1.6.1"
