@@ -114,6 +114,17 @@ val unlockProPatch = bytecodePatch(
                     .contains("SharedPreferences;->getString")
         } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
 
+        // The deserialize call is wrapped in a `catchall` that swallows its throwable, so a payload
+        // the serializer rejects fails silently. Forward it to the extension's log.
+        val exceptionRegister = instructions.indexOfFirst { it.opcode == Opcode.MOVE_EXCEPTION }
+        if (exceptionRegister >= 0) {
+            val register = (instructions[exceptionRegister] as OneRegisterInstruction).registerA
+            statsLoader.addInstructions(
+                exceptionRegister + 1,
+                "invoke-static {v$register}, Larpit/morphe/extension/tovo/DriveStats;->logError(Ljava/lang/Throwable;)V",
+            )
+        }
+
         // The loop has already reused `p0` for its map, so the context comes from `fi6`'s own
         // static field, which this method assigns a few instructions earlier.
         val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA

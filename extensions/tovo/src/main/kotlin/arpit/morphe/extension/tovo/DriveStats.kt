@@ -67,6 +67,12 @@ object DriveStats {
 
     private const val TAG = "TovoStats"
 
+    /** Surfaces the reason a seeded payload was rejected, which the app otherwise swallows. */
+    @JvmStatic
+    fun logError(t: Throwable?) {
+        android.util.Log.e(TAG, "deserialize rejected: " + t, t)
+    }
+
     /** Dumps the stats state the accessor reads, to tell a wiped map from a rejected payload. */
     @JvmStatic
     fun probeMap(period: Any?) {
