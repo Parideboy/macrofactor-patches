@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import arpit.morphe.patches.tovo.shared.COMPATIBILITY_TOVO
 import arpit.morphe.util.addInstructionsAtLabel
 import com.android.tools.smali.dexlib2.Opcode
@@ -46,6 +47,8 @@ val unlockProPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TOVO)
+
+    dependsOn(sharedExtensionPatch("tovo"))
 
     execute {
         // `const/4 p0, 0x1` reuses the receiver register, so the method keeps its `.locals 0`
@@ -111,15 +114,16 @@ val unlockProPatch = bytecodePatch(
                     .contains("SharedPreferences;->getString")
         } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
 
+        // `p0` still holds the application context here, so the extension can read the recorded
+        // drives from `filesDir/Drives` and answer with the stats payload the app expects.
         val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
         statsLoader.addInstructions(
             cachedJson + 1,
-            "const-string v$jsonRegister, ${smaliString(seededStatsJson())}",
+            """
+                invoke-static {p0}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;)Ljava/lang/String;
+                move-result-object v$jsonRegister
+            """.trimIndent(),
         )
 
     }
 }
-
-/** Smali string literal for [value], quoting every `"` and backslash. */
-private fun smaliString(value: String): String =
-    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
