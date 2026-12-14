@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T23:35:00",
-  "description": "## [1.6.3-dev.3](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.3-dev.2...v1.6.3-dev.3) (2026-12-14)\n\n### Bug Fixes\n\n* **tovo:** pass a real Context to the stats extension; the startup VerifyError is fixed\n",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.3-dev.3/patches-1.6.3-dev.3.mpp",
+  "created_at": "2026-12-14T23:59:00",
+  "description": "## [1.6.3-dev.4](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.3-dev.3...v1.6.3-dev.4) (2026-12-14)\n\n### Features\n\n* **tovo:** clear the stats lock flag so the six Statistiche cards render\n\n### Notes\n\n* **tovo:** log drive count and payload size to `TovoStats` for device diagnosis\n",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.3-dev.4/patches-1.6.3-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.6.3-dev.3"
+  "version": "1.6.3-dev.4"
 }
