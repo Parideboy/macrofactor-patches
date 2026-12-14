@@ -134,3 +134,15 @@ object StatsSectionsFingerprint : Fingerprint(
         "I",
     ),
 )
+
+/**
+ * Matches `fi6.a(mi6, ix0)` — the coroutine that fetches the stats from the backend and publishes
+ * them into `fi6`'s state. Its result replaces whatever the cache load put there, so the seeded
+ * payload only survives if this merge is neutralised.
+ */
+object StatsNetworkMergeFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "a",
+    parameters = listOf("Lmi6;", "Lix0;"),
+    returnType = "Ljava/lang/Object;",
+)

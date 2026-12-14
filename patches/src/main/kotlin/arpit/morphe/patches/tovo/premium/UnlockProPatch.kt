@@ -132,5 +132,21 @@ val unlockProPatch = bytecodePatch(
         // even while the payload is still the free-account one.
         StatsSectionsFingerprint.method.addInstructionsAtLabel(0, "const p3, 0x0")
 
+        // The backend refresh publishes the free-account payload into the same state the cards
+        // read, overwriting the seeded one a moment after startup. Dropping the merge leaves the
+        // state as the cache load left it; the network result is still cached to prefs.
+        val merge = StatsNetworkMergeFingerprint.method
+        val mergeInstructions = merge.implementation?.instructions?.toList()
+            ?: throw PatchException("stats refresh has no body to patch")
+        val mergeIndex = mergeInstructions.indices.firstOrNull { index ->
+            val instruction = mergeInstructions[index]
+            instruction.opcode == Opcode.INVOKE_STATIC &&
+                (instruction as ReferenceInstruction).reference
+                    .toString()
+                    .contains("Lgz3;->Y(Ljava/util/Map;Lrw4;)Ljava/util/Map;")
+        } ?: throw PatchException("stats refresh no longer merges a single entry into the state")
+        merge.replaceInstructions(mergeIndex, "move-object v2, v2")
+        merge.replaceInstructions(mergeIndex + 1, "nop")
+
     }
 }
