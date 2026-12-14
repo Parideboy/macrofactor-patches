@@ -158,3 +158,15 @@ object StatsStateResetFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;", "Lhx0;"),
     returnType = "Ljava/lang/Object;",
 )
+
+/**
+ * Matches `fi6.h(mi6)` — the accessor every stats card reads through. It only returns the stored
+ * `ServerStats` when its `from` equals the first day of the requested period, and hands back an
+ * all-zero copy otherwise; that comparison is what kept the six dashboards empty.
+ */
+object StatsForPeriodFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "h",
+    parameters = listOf("Lmi6;"),
+    returnType = "Lcom/worldexia/convoy/main/ServerStats;",
+)

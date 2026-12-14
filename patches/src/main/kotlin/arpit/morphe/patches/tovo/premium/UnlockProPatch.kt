@@ -170,5 +170,22 @@ val unlockProPatch = bytecodePatch(
         } ?: throw PatchException("stats state collector no longer clears the state")
         reset.replaceInstructions(resetIndex, "nop")
 
+        // The accessor keeps the stored payload only when its `from` matches the first day of the
+        // requested period, and replaces it with an all-zero copy otherwise. The stored entry is
+        // already period-shaped, so the comparison always passes.
+        val forPeriod = StatsForPeriodFingerprint.method
+        val periodInstructions = forPeriod.implementation?.instructions?.toList()
+            ?: throw PatchException("stats accessor has no body to patch")
+        val resultIndex = periodInstructions.indices.firstOrNull { index ->
+            val instruction = periodInstructions[index]
+            instruction.opcode == Opcode.MOVE_RESULT &&
+                (periodInstructions.getOrNull(index - 1) as? ReferenceInstruction)
+                    ?.reference
+                    ?.toString()
+                    ?.contains("Lt13;->g(Ljava/lang/Object;Ljava/lang/Object;)Z") == true
+        } ?: throw PatchException("stats accessor no longer compares the payload against the period")
+        val resultRegister = (periodInstructions[resultIndex] as OneRegisterInstruction).registerA
+        forPeriod.replaceInstructions(resultIndex, "const/4 v$resultRegister, 0x1")
+
     }
 }
