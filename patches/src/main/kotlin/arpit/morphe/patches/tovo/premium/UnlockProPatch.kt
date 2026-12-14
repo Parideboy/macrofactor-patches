@@ -114,13 +114,15 @@ val unlockProPatch = bytecodePatch(
                     .contains("SharedPreferences;->getString")
         } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
 
-        // `p0` still holds the application context here, so the extension can read the recorded
-        // drives from `filesDir/Drives` and answer with the stats payload the app expects.
+        // The loop has already reused `p0` for its map, so the context comes from `fi6`'s own
+        // static field, which this method assigns a few instructions earlier.
         val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
+        val contextRegister = if (jsonRegister == 5) 4 else 5
         statsLoader.addInstructions(
             cachedJson + 1,
             """
-                invoke-static {p0}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;)Ljava/lang/String;
+                sget-object v$contextRegister, Lfi6;->g:Landroid/content/Context;
+                invoke-static {v$contextRegister}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;)Ljava/lang/String;
                 move-result-object v$jsonRegister
             """.trimIndent(),
         )
