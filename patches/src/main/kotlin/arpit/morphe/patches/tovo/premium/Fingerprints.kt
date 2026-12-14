@@ -99,3 +99,96 @@ object ServerProSyncFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("pro.serverEndedAt"),
 )
+
+/**
+ * The `ServerStats` model constructor (33 parameters): the synthetic one the deserializer calls, with a leading marker.
+ *
+ * Field order is `a` … `F` — four strings, `joinedAt`, the aggregates, `longestDrive`, `change`,
+ * `streak`, `drivenToday`, `lastSeven`, `secondsPerCar`, the passenger counters, then the five
+ * dashboard lists, the five `Best` records and the `locked` names.
+ */
+object ServerStatsDeserializeCtorFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(
+        "I",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/Double;",
+        "D",
+        "D",
+        "I",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Ljava/lang/Double;",
+        "I",
+        "Z",
+        "Ljava/util/List;",
+        "Ljava/util/Map;",
+        "D",
+        "I",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Ljava/util/List;",
+    ),
+)
+
+/**
+ * The `ServerStats` model constructor (32 parameters): the primary one.
+ *
+ * Field order is `a` … `F` — four strings, `joinedAt`, the aggregates, `longestDrive`, `change`,
+ * `streak`, `drivenToday`, `lastSeven`, `secondsPerCar`, the passenger counters, then the five
+ * dashboard lists, the five `Best` records and the `locked` names.
+ */
+object ServerStatsPrimaryCtorFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/Double;",
+        "D",
+        "D",
+        "I",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Ljava/lang/Double;",
+        "I",
+        "Z",
+        "Ljava/util/List;",
+        "Ljava/util/Map;",
+        "D",
+        "I",
+        "Ljava/util/ArrayList;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Ljava/util/List;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Lcom/worldexia/convoy/main/ServerStats\$Best;",
+        "Ljava/util/List;",
+    ),
+)
