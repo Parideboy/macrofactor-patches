@@ -127,5 +127,10 @@ val unlockProPatch = bytecodePatch(
             """.trimIndent(),
         )
 
+        // The card layout decides between the locked and the unlocked variant from this boolean,
+        // which the screen fills from the account's Pro state; clearing it keeps the cards visible
+        // even while the payload is still the free-account one.
+        StatsSectionsFingerprint.method.addInstructionsAtLabel(0, "const p3, 0x0")
+
     }
 }

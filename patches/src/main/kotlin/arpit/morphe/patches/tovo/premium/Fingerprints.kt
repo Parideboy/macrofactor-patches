@@ -115,3 +115,22 @@ object StatsCacheLoadFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;"),
     returnType = "V",
 )
+
+/**
+ * `ak6.j(ni6, ni6, ServerStats, Z, yq0, I)` draws the six Statistiche cards. Its boolean selects the
+ * locked variant of every card, and the value arrives from the screen's Pro state, not from the
+ * payload's `locked` list — forcing the payload alone still left the lock row on screen.
+ */
+object StatsSectionsFingerprint : Fingerprint(
+    definingClass = "Lak6;",
+    name = "j",
+    returnType = "V",
+    parameters = listOf(
+        "Lni6;",
+        "Lni6;",
+        "Lcom/worldexia/convoy/main/ServerStats;",
+        "Z",
+        "Lyq0;",
+        "I",
+    ),
+)

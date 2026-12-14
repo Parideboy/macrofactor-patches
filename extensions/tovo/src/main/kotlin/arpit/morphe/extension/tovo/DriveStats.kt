@@ -51,11 +51,19 @@ object DriveStats {
     fun json(context: Context): String = try {
         val zone = ZoneId.systemDefault()
         val drives = load(context, zone)
-        render(drives, zone)
+        val payload = render(drives, zone)
+        android.util.Log.i(
+            TAG,
+            "drives=${drives.size} meters=${drives.sumOf { it.meters }} bytes=${payload.length}",
+        )
+        payload
     } catch (t: Throwable) {
+        android.util.Log.e(TAG, "payload failed, falling back to an empty one", t)
         // A payload the app cannot parse would blank every card; an empty one is harmless.
         """{"locked":[]}"""
     }
+
+    private const val TAG = "TovoStats"
 
     private fun load(context: Context, zone: ZoneId): List<Drive> {
         val dir = File(context.filesDir, "Drives")
