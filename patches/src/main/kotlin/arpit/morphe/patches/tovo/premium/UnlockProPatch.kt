@@ -130,11 +130,13 @@ val unlockProPatch = bytecodePatch(
         // The card layout decides between the locked and the unlocked variant from this boolean,
         // which the screen fills from the account's Pro state; clearing it keeps the cards visible
         // even while the payload is still the free-account one.
+        // Only low registers encode in the 35c invoke form, so the argument is copied into `v0`
+        // first; the body overwrites `v0` right after.
         StatsSectionsFingerprint.method.addInstructionsAtLabel(
             0,
             """
-                const/16 p3, 0x0
-                invoke-static {p2}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
+                move-object/from16 v0, p2
+                invoke-static {v0}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
             """.trimIndent(),
         )
 
