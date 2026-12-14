@@ -87,5 +87,10 @@ val unlockProPatch = bytecodePatch(
         // The writer's first parameter is the boolean the backend sent; overriding it at entry
         // keeps the rest of the body (prefs write, flow emission, timers) intact.
         ServerProSyncFingerprint.method.addInstructionsAtLabel(0, "const/4 p0, 0x1")
+
+        // The six Statistiche dashboards take the Pro flag as their fourth parameter and branch to a
+        // locked variant when it is false. `const` (not `const/4`) because Compose receivers push
+        // the parameters past register 15.
+        StatsSectionsFingerprint.method.addInstructionsAtLabel(0, "const p3, 0x1")
     }
 }
