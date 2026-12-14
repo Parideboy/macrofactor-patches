@@ -68,3 +68,20 @@ Tovo's catalog (`assets/garage.json`, `assets/zones.json`) ships in the APK and 
 cars/paints/trails are read locally, so the patch reaches them. Account-scoped behaviour that the
 backend decides (Firestore user document, cloud drive storage, App Check attestation on a re-signed
 build) is not touched by this patch.
+
+## Statistiche dashboards are server-gated
+
+The six dashboard sections (`Giorno per giorno`, `Quanto è lontano`, `Quanto guidi`, `Giorni alla
+guida`, `Record personali`, `La tua velocità`) are **not** gated on the device. `ServerStats` carries
+`locked: List<String>`, and the sections named there arrive with their fields `null`:
+
+```json
+"locked": ["comparisons","dayByDay","whenYouDrive","drivingDays","personalBests","speeds"],
+"bars": null, "hourSeconds": null, "weekdaySeconds": null, "speedSeconds": null,
+"drivingDays": null, "longestEver": null, ...
+```
+
+The payload is produced by `us-central1-convoy-app-prod` from the account's server-side
+entitlement, so no bytecode patch can restore it — the client only chooses between two empty
+layouts (`ak6.j` branches on a `locked` boolean threaded from `cd0.b`). Out of scope, like cloud
+drive storage and the Pro catalog.

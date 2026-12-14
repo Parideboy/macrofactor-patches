@@ -99,35 +99,3 @@ object ServerProSyncFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("pro.serverEndedAt"),
 )
-
-/**
- * Matches the composable that renders the six Statistiche dashboards
- * (`Giorno per giorno`, `Quanto è lontano`, `Quanto guidi`, `Giorni alla guida`, `Record
- * personali`, `La tua velocità`) — `defpackage/ak6.j` in 2.0.3.
- *
- * ```smali
- * .method public static final j(Lni6;Lni6;Lcom/worldexia/convoy/main/ServerStats;ZLyq0;I)V
- *     move/from16 v4, p3          # isPro, captured by the six cards
- *     ...
- *     if-nez v4, :cond_a          # false -> locked variant of the section
- * ```
- *
- * The flag is threaded down from the screen through a chain of Compose lambdas
- * (`q8`/`zx0`/`m8`/`ur3`/`pr3`/`jo2`/`cd0`), so its origin is not stable enough to patch; forcing the
- * parameter at the top of this method unlocks every card at once. The data itself is already in the
- * payload (the sections render, they just are not openable), so nothing else is needed.
- *
- * Anchored on the shape only: two Compose receivers, the server stats model, the Pro flag as the
- * fourth parameter and a void return. No other method in the APK has that parameter list.
- */
-object StatsSectionsFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf(
-        "Lni6;",
-        "Lni6;",
-        "Lcom/worldexia/convoy/main/ServerStats;",
-        "Z",
-        "Lyq0;",
-        "I",
-    ),
-)
