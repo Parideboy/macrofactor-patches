@@ -1,10 +1,14 @@
 package arpit.morphe.patches.tovo.premium
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import arpit.morphe.patches.tovo.shared.COMPATIBILITY_TOVO
 import arpit.morphe.util.addInstructionsAtLabel
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 /**
  * Unlocks Tovo Pro.
@@ -88,5 +92,34 @@ val unlockProPatch = bytecodePatch(
         // keeps the rest of the body (prefs write, flow emission, timers) intact.
         ServerProSyncFingerprint.method.addInstructionsAtLabel(0, "const/4 p0, 0x1")
 
+        // Statistiche: the backend answers a free account with a `locked` list naming all six
+        // dashboards and `null` for every field they draw, so the cards have nothing to render.
+        // Replacing the cached JSON as it comes back from `SharedPreferences` makes the app
+        // deserialize the seeded payload instead — the screens then read it like any other stats.
+        val statsLoader = StatsCacheLoadFingerprint.method
+        val instructions = statsLoader.implementation
+            ?.instructions
+            ?.toList()
+            ?: throw PatchException("stats cache loader has no body to patch")
+        val cachedJson = instructions.indices.firstOrNull { index ->
+            val read = instructions[index]
+            val call = instructions.getOrNull(index - 1)
+            read.opcode == Opcode.MOVE_RESULT_OBJECT &&
+                call?.opcode == Opcode.INVOKE_INTERFACE &&
+                (call as ReferenceInstruction).reference
+                    .toString()
+                    .contains("SharedPreferences;->getString")
+        } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
+
+        val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
+        statsLoader.addInstructions(
+            cachedJson + 1,
+            "const-string v$jsonRegister, ${smaliString(seededStatsJson())}",
+        )
+
     }
 }
+
+/** Smali string literal for [value], quoting every `"` and backslash. */
+private fun smaliString(value: String): String =
+    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""

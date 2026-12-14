@@ -99,3 +99,19 @@ object ServerProSyncFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("pro.serverEndedAt"),
 )
+
+/**
+ * Matches `fi6.c(Context)` — the one place the app reads its stats cache back from
+ * `SharedPreferences` and deserializes it into `ServerStats`.
+ *
+ * Pinned by name rather than by a string constant: the `stats.cache.` literal lives in the
+ * separate key builder `fi6.d`, so a string anchor never sees this method. The patch targets
+ * exactly 2.0.3 and the descriptor is part of the class the stats screens call, so a rename here
+ * means the patch should stop rather than guess.
+ */
+object StatsCacheLoadFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "c",
+    parameters = listOf("Landroid/content/Context;"),
+    returnType = "V",
+)
