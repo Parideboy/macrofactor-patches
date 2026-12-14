@@ -158,7 +158,8 @@ val unlockProPatch = bytecodePatch(
                 sget-object v$contextRegister, Lfi6;->g:Landroid/content/Context;
                 invoke-static {v$contextRegister, v1}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/String;
                 move-result-object v$jsonRegister
-                invoke-static {v$jsonRegister}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
+                move-object/from16 v$contextRegister, v$jsonRegister
+                invoke-static {v$contextRegister}, Larpit/morphe/extension/tovo/DriveStats;->tryDecode(Ljava/lang/String;)V
             """.trimIndent(),
         )
 

@@ -88,6 +88,28 @@ object DriveStats {
         android.util.Log.i(TAG, "state period=$ordinal size=${state?.size} [$keys]")
     }
 
+    /**
+     * Decodes the payload through the app's own Json and ServerStats serializer, so a rejection
+     * reports the field kotlinx objects to instead of being swallowed by the app's catchall.
+     */
+    @JvmStatic
+    fun tryDecode(payload: String) {
+        try {
+            val json = Class.forName("fi6").getDeclaredField("h").apply { isAccessible = true }.get(null)
+                ?: throw IllegalStateException("fi6.h is null")
+            val companion = Class.forName("com.worldexia.convoy.main.j0")
+                .getField("Companion").get(null)
+            val serializer = companion.javaClass.getMethod("serializer").invoke(companion)
+            val decode = json.javaClass.methods.firstOrNull { it.name == "b" && it.parameterCount == 2 }
+                ?: throw IllegalStateException("no decode method on ${json.javaClass.name}")
+            val stats = decode.invoke(json, serializer, payload)
+            android.util.Log.i(TAG, "decode ok: $stats")
+        } catch (t: Throwable) {
+            val cause = (t as? java.lang.reflect.InvocationTargetException)?.targetException ?: t
+            android.util.Log.e(TAG, "decode failed: $cause")
+        }
+    }
+
     /** Logs what the renderer actually receives, so a rejected payload is visible in logcat. */
     @JvmStatic
     fun probe(stats: Any?) {
