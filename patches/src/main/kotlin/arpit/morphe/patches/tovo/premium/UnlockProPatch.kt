@@ -1,21 +1,27 @@
 package arpit.morphe.patches.tovo.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import arpit.morphe.patches.tovo.shared.COMPATIBILITY_TOVO
+import arpit.morphe.util.addInstructionsAtLabel
 
 /**
  * Unlocks Tovo Pro.
  *
- * Tovo subscribes through Superwall, and the app keeps no second copy of the state: its only Pro
- * predicate is `SubscriptionStatus.isActive()` on the value Superwall publishes, which every
- * paywall, Pro badge and locked garage/tracking surface calls. Rewriting that one method to `true`
- * puts the app in the state it already handles for a subscribed account, instead of faking a
- * purchase in Play Billing (which the SDK still talks to normally, so restore-purchases stays
- * truthful).
+ * Tovo gates Pro in two places, so the patch closes both:
  *
- * The counter is stored in Superwall's own entitlement list, which this patch leaves empty; Tovo
- * never reads it, so nothing downstream notices the difference.
+ * 1. The app's own predicate, `SubscriptionStatus.isActive()` on the value Superwall publishes —
+ *    every paywall check, Pro badge and locked garage/tracking surface calls it. Rewritten to
+ *    `true`, so those screens behave like a subscribed account.
+ * 2. Its paywall helper, the single `Superwall.register` call site. There the app passes a
+ *    `feature` lambda and lets the SDK decide, and the SDK decides from the entitlement set, which
+ *    stays empty on a patched build — the paywall would open anyway. The helper is rewritten to
+ *    invoke that lambda immediately, so `keep_look_pro`, `add_car`, `map_look`, `drive_history`
+ *    and `pro_badge` unlock without the SDK being consulted.
+ *
+ * Play Billing is not touched: no purchase is faked, restore-purchases stays truthful, and the
+ * account still shows the real (empty) subscription.
  *
  * Everything Tovo serves only to paying accounts from its backend (cloud drive storage, Pro
  * content downloaded from the catalog, account-scoped limits) still requires a real subscription.
@@ -25,8 +31,8 @@ val unlockProPatch = bytecodePatch(
     name = "Unlock Pro",
     description = "Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, " +
         "garage and tracking features gated behind the subscription) by reporting the Superwall " +
-        "subscription as active. Features Tovo serves only to subscribed accounts from its " +
-        "backend can still stay locked.",
+        "subscription as active and running the app's paywall callbacks immediately. Features " +
+        "Tovo serves only to subscribed accounts from its backend can still stay locked.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TOVO)
@@ -39,6 +45,27 @@ val unlockProPatch = bytecodePatch(
             """
                 const/4 p0, 0x1
                 return p0
+            """.trimIndent(),
+        )
+
+        val paywallHelper = PaywallHelperFingerprint.method
+        val parameters = paywallHelper.parameterTypes
+        if (parameters.size != 3) {
+            throw PatchException(
+                "paywall helper has ${parameters.size} parameters; expected (placement, params, feature)",
+            )
+        }
+        val callback = parameters[2]
+        if (!callback.startsWith("L") || !callback.endsWith(";")) {
+            throw PatchException("paywall helper's third parameter is not a class reference: $callback")
+        }
+
+        // The feature lambda is the third (and last) argument of the static helper, so `p2`.
+        paywallHelper.addInstructionsAtLabel(
+            0,
+            """
+                invoke-interface {p2}, $callback->invoke()Ljava/lang/Object;
+                return-void
             """.trimIndent(),
         )
     }

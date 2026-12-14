@@ -106,7 +106,7 @@
     },
     {
       "name": "Unlock Pro",
-      "description": "Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, garage and tracking features gated behind the subscription) by reporting the Superwall subscription as active. Features Tovo serves only to subscribed accounts from its backend can still stay locked.",
+      "description": "Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, garage and tracking features gated behind the subscription) by reporting the Superwall subscription as active and running the app's paywall callbacks immediately. Features Tovo serves only to subscribed accounts from its backend can still stay locked.",
       "default": true,
       "category": null,
       "compatiblePackages": [
