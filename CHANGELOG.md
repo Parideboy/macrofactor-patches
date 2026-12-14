@@ -1,3 +1,10 @@
+## [1.6.0-dev.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **release:** publish dev as a pre-release channel ([5b31f7c](https://github.com/Parideboy/macrofactor-patches/commit/5b31f7c1a47b55159b5e176143c4c9ffaac5ffff))
+* **tovo:** add Unlock Pro patch anchored on Superwall's isActive() ([648435c](https://github.com/Parideboy/macrofactor-patches/commit/648435cbad61e6d4a7a42424b2758e46e35c5757))
+
 ## [1.5.0](https://github.com/Parideboy/macrofactor-patches/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 ### ✨ New Features
