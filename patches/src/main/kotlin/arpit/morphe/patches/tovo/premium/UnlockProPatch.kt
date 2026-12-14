@@ -133,7 +133,7 @@ val unlockProPatch = bytecodePatch(
         StatsSectionsFingerprint.method.addInstructionsAtLabel(
             0,
             """
-                const p3, 0x0
+                const/16 p3, 0x0
                 invoke-static {p2}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
             """.trimIndent(),
         )
