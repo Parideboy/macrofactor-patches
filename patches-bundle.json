@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T15:39:51",
-  "description": "## [1.6.0-dev.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-14)\n\n### ✨ New Features\n\n* **release:** publish dev as a pre-release channel ([5b31f7c](https://github.com/Parideboy/macrofactor-patches/commit/5b31f7c1a47b55159b5e176143c4c9ffaac5ffff))\n* **tovo:** add Unlock Pro patch anchored on Superwall's isActive() ([648435c](https://github.com/Parideboy/macrofactor-patches/commit/648435cbad61e6d4a7a42424b2758e46e35c5757))",
-  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.1/patches-1.6.0-dev.1.mpp",
+  "created_at": "2026-12-14T16:06:24",
+  "description": "## [1.6.0-dev.2](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **tovo:** unlock the placements that go through the paywall helper ([e0c130d](https://github.com/Parideboy/macrofactor-patches/commit/e0c130dab19cc41c6d30410974c8c704f83a7b26))",
+  "download_url": "https://github.com/Parideboy/macrofactor-patches/releases/download/v1.6.0-dev.2/patches-1.6.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.6.0-dev.1"
+  "version": "1.6.0-dev.2"
 }

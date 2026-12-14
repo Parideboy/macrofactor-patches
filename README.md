@@ -18,7 +18,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.0-dev.1](https://github.com/Parideboy/macrofactor-patches/releases/tag/v1.6.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.6.0-dev.2](https://github.com/Parideboy/macrofactor-patches/releases/tag/v1.6.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 MacroFactor&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -85,7 +85,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Unlock Pro](#unlock-pro) | Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, garage and tracking features gated behind the subscription) by reporting the Superwall subscription as active. Features Tovo serves only to subscribed accounts from its backend can still stay locked. |  |
+| [Unlock Pro](#unlock-pro) | Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, garage and tracking features gated behind the subscription) by reporting the Superwall subscription as active and running the app's paywall callbacks immediately. Features Tovo serves only to subscribed accounts from its backend can still stay locked. |  |
 
 </details>
 

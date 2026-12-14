@@ -1,3 +1,9 @@
+## [1.6.0-dev.2](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **tovo:** unlock the placements that go through the paywall helper ([e0c130d](https://github.com/Parideboy/macrofactor-patches/commit/e0c130dab19cc41c6d30410974c8c704f83a7b26))
+
 ## [1.6.0-dev.1](https://github.com/Parideboy/macrofactor-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
