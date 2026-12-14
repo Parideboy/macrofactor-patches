@@ -148,5 +148,19 @@ val unlockProPatch = bytecodePatch(
         merge.replaceInstructions(mergeIndex, "move-object v2, v2")
         merge.replaceInstructions(mergeIndex + 1, "nop")
 
+        // `pz.emit` clears the stats state and drops the cached JSON on every emission, wiping the
+        // seeded payload moments after startup. Neutralising that write keeps the computed entry.
+        val reset = StatsStateResetFingerprint.method
+        val resetInstructions = reset.implementation?.instructions?.toList()
+            ?: throw PatchException("stats state collector has no body to patch")
+        val resetIndex = resetInstructions.indices.firstOrNull { index ->
+            val instruction = resetInstructions[index]
+            instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                (instruction as ReferenceInstruction).reference
+                    .toString()
+                    .contains("Lkx4;->setValue(Ljava/lang/Object;)V")
+        } ?: throw PatchException("stats state collector no longer clears the state")
+        reset.replaceInstructions(resetIndex, "nop")
+
     }
 }

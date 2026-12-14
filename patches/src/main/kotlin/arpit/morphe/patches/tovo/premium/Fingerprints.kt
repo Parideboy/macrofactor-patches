@@ -146,3 +146,15 @@ object StatsNetworkMergeFingerprint : Fingerprint(
     parameters = listOf("Lmi6;", "Lix0;"),
     returnType = "Ljava/lang/Object;",
 )
+
+/**
+ * Matches `pz.emit(Object, hx0)` — the collector that wipes `fi6`'s stats state and drops the
+ * cached JSON whenever it runs. It fires right after startup, so even the seeded payload is gone
+ * before the Statistiche screen composes.
+ */
+object StatsStateResetFingerprint : Fingerprint(
+    definingClass = "Lpz;",
+    name = "emit",
+    parameters = listOf("Ljava/lang/Object;", "Lhx0;"),
+    returnType = "Ljava/lang/Object;",
+)
