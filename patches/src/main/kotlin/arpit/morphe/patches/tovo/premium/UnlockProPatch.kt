@@ -20,6 +20,12 @@ import arpit.morphe.util.addInstructionsAtLabel
  *    invoke that lambda immediately, so `keep_look_pro`, `add_car`, `map_look`, `drive_history`
  *    and `pro_badge` unlock without the SDK being consulted.
  *
+ * 3. The app's own server-issued entitlement flag (`pro.serverForever` / `pro.serverUntil`). This
+ *    is the one that actually decides the UI: the app-level predicate `pz4.g()` is
+ *    `c81.a() || t46.b()`, where `c81.a()` reads a lazy `Boolean` nothing ever writes. The getter
+ *    is forced to `true` and the sync writer is forced to store `true`, so the `MutableStateFlow`
+ *    the Compose screens collect also emits subscribed on the next sync.
+ *
  * Play Billing is not touched: no purchase is faked, restore-purchases stays truthful, and the
  * account still shows the real (empty) subscription.
  *
@@ -68,5 +74,18 @@ val unlockProPatch = bytecodePatch(
                 return-void
             """.trimIndent(),
         )
+
+        // `const/4 v0, 0x1` reuses a declared local, so `.locals 5` stays valid.
+        ServerProFlagFingerprint.method.replaceInstructions(
+            0,
+            """
+                const/4 v0, 0x1
+                return v0
+            """.trimIndent(),
+        )
+
+        // The writer's first parameter is the boolean the backend sent; overriding it at entry
+        // keeps the rest of the body (prefs write, flow emission, timers) intact.
+        ServerProSyncFingerprint.method.addInstructionsAtLabel(0, "const/4 p0, 0x1")
     }
 }
