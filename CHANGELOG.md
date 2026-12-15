@@ -1,3 +1,9 @@
+## [1.7.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tractive:** keep the descriptor's trailing semicolon out of the smali template ([0c6f0ff](https://github.com/Parideboy/morphe-patch-bundle/commit/0c6f0ff4852c28e624e7279bc7541200b666f059))
+
 ## [1.7.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3...v1.7.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
