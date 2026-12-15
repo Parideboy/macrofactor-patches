@@ -1,3 +1,9 @@
+## [1.7.0-dev.4](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **radarbot:** keep Unlock Premium opt-in and document the HERE crash ([1022c9a](https://github.com/Parideboy/morphe-patch-bundle/commit/1022c9abba5637bd9e3a49a5cfd28d6dc01a6080))
+
 ## [1.7.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-15)
 
 ### ✨ New Features

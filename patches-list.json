@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0-dev.3",
+  "version": "1.7.0-dev.4",
   "patches": [
     {
       "name": "Disable PairIP license check",
@@ -31,7 +31,7 @@
     {
       "name": "Unlock Premium",
       "description": "Unlocks the Radarbot Premium surfaces decided on the device (navigation, HERE services, offline maps, real-time traffic, speed limits, vehicle models, truck extension, night mode, background alerts, watch) by reporting every tier and feature gate as granted. Requires an APK already stripped of PairIP with RePairip.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
