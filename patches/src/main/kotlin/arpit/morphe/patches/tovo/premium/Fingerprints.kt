@@ -99,3 +99,74 @@ object ServerProSyncFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("pro.serverEndedAt"),
 )
+
+/**
+ * Matches `fi6.c(Context)` — the one place the app reads its stats cache back from
+ * `SharedPreferences` and deserializes it into `ServerStats`.
+ *
+ * Pinned by name rather than by a string constant: the `stats.cache.` literal lives in the
+ * separate key builder `fi6.d`, so a string anchor never sees this method. The patch targets
+ * exactly 2.0.3 and the descriptor is part of the class the stats screens call, so a rename here
+ * means the patch should stop rather than guess.
+ */
+object StatsCacheLoadFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "c",
+    parameters = listOf("Landroid/content/Context;"),
+    returnType = "V",
+)
+
+/**
+ * `ak6.j(ni6, ni6, ServerStats, Z, yq0, I)` draws the six Statistiche cards. Its boolean selects the
+ * locked variant of every card, and the value arrives from the screen's Pro state, not from the
+ * payload's `locked` list — forcing the payload alone still left the lock row on screen.
+ */
+object StatsSectionsFingerprint : Fingerprint(
+    definingClass = "Lak6;",
+    name = "j",
+    returnType = "V",
+    parameters = listOf(
+        "Lni6;",
+        "Lni6;",
+        "Lcom/worldexia/convoy/main/ServerStats;",
+        "Z",
+        "Lyq0;",
+        "I",
+    ),
+)
+
+/**
+ * Matches `fi6.a(mi6, ix0)` — the coroutine that fetches the stats from the backend and publishes
+ * them into `fi6`'s state. Its result replaces whatever the cache load put there, so the seeded
+ * payload only survives if this merge is neutralised.
+ */
+object StatsNetworkMergeFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "a",
+    parameters = listOf("Lmi6;", "Lix0;"),
+    returnType = "Ljava/lang/Object;",
+)
+
+/**
+ * Matches `pz.emit(Object, hx0)` — the collector that wipes `fi6`'s stats state and drops the
+ * cached JSON whenever it runs. It fires right after startup, so even the seeded payload is gone
+ * before the Statistiche screen composes.
+ */
+object StatsStateResetFingerprint : Fingerprint(
+    definingClass = "Lpz;",
+    name = "emit",
+    parameters = listOf("Ljava/lang/Object;", "Lhx0;"),
+    returnType = "Ljava/lang/Object;",
+)
+
+/**
+ * Matches `fi6.h(mi6)` — the accessor every stats card reads through. It only returns the stored
+ * `ServerStats` when its `from` equals the first day of the requested period, and hands back an
+ * all-zero copy otherwise; that comparison is what kept the six dashboards empty.
+ */
+object StatsForPeriodFingerprint : Fingerprint(
+    definingClass = "Lfi6;",
+    name = "h",
+    parameters = listOf("Lmi6;"),
+    returnType = "Lcom/worldexia/convoy/main/ServerStats;",
+)

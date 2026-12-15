@@ -1,10 +1,15 @@
 package arpit.morphe.patches.tovo.premium
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import arpit.morphe.patches.tovo.shared.COMPATIBILITY_TOVO
 import arpit.morphe.util.addInstructionsAtLabel
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 /**
  * Unlocks Tovo Pro.
@@ -37,11 +42,14 @@ val unlockProPatch = bytecodePatch(
     name = "Unlock Pro",
     description = "Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, " +
         "garage and tracking features gated behind the subscription) by reporting the Superwall " +
-        "subscription as active and running the app's paywall callbacks immediately. Features " +
-        "Tovo serves only to subscribed accounts from its backend can still stay locked.",
+        "subscription as active and running the app's paywall callbacks immediately. The six " +
+        "Statistiche dashboards are filled from the drives Tovo already recorded on the device. " +
+        "Features Tovo serves only to subscribed accounts from its backend can still stay locked.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TOVO)
+
+    dependsOn(sharedExtensionPatch("tovo"))
 
     execute {
         // `const/4 p0, 0x1` reuses the receiver register, so the method keeps its `.locals 0`
@@ -87,6 +95,92 @@ val unlockProPatch = bytecodePatch(
         // The writer's first parameter is the boolean the backend sent; overriding it at entry
         // keeps the rest of the body (prefs write, flow emission, timers) intact.
         ServerProSyncFingerprint.method.addInstructionsAtLabel(0, "const/4 p0, 0x1")
+
+        // Statistiche: the backend answers a free account with a `locked` list naming all six
+        // dashboards and `null` for every field they draw, so the cards have nothing to render.
+        // Replacing the cached JSON as it comes back from `SharedPreferences` makes the app
+        // deserialize the seeded payload instead — the screens then read it like any other stats.
+        val statsLoader = StatsCacheLoadFingerprint.method
+        val instructions = statsLoader.implementation
+            ?.instructions
+            ?.toList()
+            ?: throw PatchException("stats cache loader has no body to patch")
+        val cachedJson = instructions.indices.firstOrNull { index ->
+            val read = instructions[index]
+            val call = instructions.getOrNull(index - 1)
+            read.opcode == Opcode.MOVE_RESULT_OBJECT &&
+                call?.opcode == Opcode.INVOKE_INTERFACE &&
+                (call as ReferenceInstruction).reference
+                    .toString()
+                    .contains("SharedPreferences;->getString")
+        } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
+
+        // The loop has already reused `p0` for its map, so the context comes from `fi6`'s own
+        // static field, which this method assigns a few instructions earlier.
+        val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
+        val contextRegister = if (jsonRegister == 5) 4 else 5
+        statsLoader.addInstructions(
+            cachedJson + 1,
+            """
+                sget-object v$contextRegister, Lfi6;->g:Landroid/content/Context;
+                invoke-static {v$contextRegister, v1, v$jsonRegister}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                move-result-object v$jsonRegister
+            """.trimIndent(),
+        )
+
+        // The card layout decides between the locked and the unlocked variant from this boolean,
+        // which the screen fills from the account's Pro state; clearing it keeps the cards visible
+        // even while the payload is still the free-account one.
+        // Only low registers encode in the 35c invoke form, so the argument is copied into `v0`
+        // first; the body overwrites `v0` right after.
+        // The backend refresh publishes its payload into the same state the cards read. Instead of
+        // letting it overwrite the device-computed entry, the write merges both: the dashboards keep
+        // whatever the server knows and gain what only the phone recorded.
+        val merge = StatsNetworkMergeFingerprint.method
+        val mergeInstructions = merge.implementation?.instructions?.toList()
+            ?: throw PatchException("stats refresh has no body to patch")
+        val mergeIndex = mergeInstructions.indices.firstOrNull { index ->
+            val instruction = mergeInstructions[index]
+            instruction.opcode == Opcode.INVOKE_STATIC &&
+                (instruction as ReferenceInstruction).reference
+                    .toString()
+                    .contains("Lgz3;->Y(Ljava/util/Map;Lrw4;)Ljava/util/Map;")
+        } ?: throw PatchException("stats refresh no longer merges a single entry into the state")
+        merge.replaceInstructions(
+            mergeIndex,
+            "invoke-static {v2, v3}, Larpit/morphe/extension/tovo/DriveStats;->merge(Ljava/util/Map;Ljava/lang/Object;)Ljava/util/Map;",
+        )
+
+        // `pz.emit` clears the stats state and drops the cached JSON on every emission, wiping the
+        // seeded payload moments after startup. Neutralising that write keeps the computed entry.
+        val reset = StatsStateResetFingerprint.method
+        val resetInstructions = reset.implementation?.instructions?.toList()
+            ?: throw PatchException("stats state collector has no body to patch")
+        val resetIndex = resetInstructions.indices.firstOrNull { index ->
+            val instruction = resetInstructions[index]
+            instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                (instruction as ReferenceInstruction).reference
+                    .toString()
+                    .contains("Lkx4;->setValue(Ljava/lang/Object;)V")
+        } ?: throw PatchException("stats state collector no longer clears the state")
+        reset.replaceInstructions(resetIndex, "nop")
+
+        // The accessor keeps the stored payload only when its `from` matches the first day of the
+        // requested period, and replaces it with an all-zero copy otherwise. The stored entry is
+        // already period-shaped, so the comparison always passes.
+        val forPeriod = StatsForPeriodFingerprint.method
+        val periodInstructions = forPeriod.implementation?.instructions?.toList()
+            ?: throw PatchException("stats accessor has no body to patch")
+        val resultIndex = periodInstructions.indices.firstOrNull { index ->
+            val instruction = periodInstructions[index]
+            instruction.opcode == Opcode.MOVE_RESULT &&
+                (periodInstructions.getOrNull(index - 1) as? ReferenceInstruction)
+                    ?.reference
+                    ?.toString()
+                    ?.contains("Lt13;->g(Ljava/lang/Object;Ljava/lang/Object;)Z") == true
+        } ?: throw PatchException("stats accessor no longer compares the payload against the period")
+        val resultRegister = (periodInstructions[resultIndex] as OneRegisterInstruction).registerA
+        forPeriod.replaceInstructions(resultIndex, "const/4 v$resultRegister, 0x1")
 
     }
 }
