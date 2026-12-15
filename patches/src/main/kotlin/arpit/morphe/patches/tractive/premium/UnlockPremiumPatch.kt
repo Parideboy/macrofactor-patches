@@ -56,7 +56,7 @@ val unlockPremiumPatch = bytecodePatch(
         SubscriptionStatusFromValueFingerprint.method.replaceInstructions(
             0,
             """
-                sget-object p0, $STATUS;->ACTIVE:$STATUS;
+                sget-object p0, ${STATUS}->ACTIVE:${STATUS}
                 return-object p0
             """.trimIndent(),
         )
@@ -64,7 +64,7 @@ val unlockPremiumPatch = bytecodePatch(
         SubscriptionPlanTypeFromValueFingerprint.method.replaceInstructions(
             0,
             """
-                sget-object p0, $PLAN_TYPE;->PREMIUM:$PLAN_TYPE;
+                sget-object p0, ${PLAN_TYPE}->PREMIUM:${PLAN_TYPE}
                 return-object p0
             """.trimIndent(),
         )
