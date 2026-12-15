@@ -14,7 +14,9 @@ object Constants {
      * `com.pairip.*` in `classes.dex`) and any re-signed build is killed natively in
      * `ExecuteProgram` before app code runs. Run the APKS through RePairip first
      * (`java -jar RePairip.jar -i app.apks`, then `-t pairip.json` with a runtime capture), which
-     * produces a single merged APK with the VM layer gone — that is the APK this patch takes.
+     * produces a single merged APK with the VM layer gone — that is the APK these patches take.
+     * PairIP's native libraries need `disablePairIpNativeGuardsPatch` on top, otherwise the HERE SDK
+     * faults inside `dlopen`.
      */
     val COMPATIBILITY_RADARBOT = Compatibility(
         name = "Radarbot",
