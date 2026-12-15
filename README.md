@@ -30,7 +30,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0-dev.5](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v1.7.0-dev.6](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.7.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
 <details open>
 <summary>📦 Tractive&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -58,7 +58,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Disable PairIP native guards](#disable-pairip-native-guards) | Repoints the ExecuteProgram import of libheresdk.so/libquickjs.so at libc and neutralises the .plt stubs PairIP routed through its VM, so the HERE SDK and the embedded JavaScript engine load in a PairIP-stripped build. Apply together with Unlock Premium. |  |
+| [Disable PairIP native guards](#disable-pairip-native-guards) | Repoints the ExecuteProgram import of libheresdk.so/libquickjs.so at libc and neutralises the .plt stubs PairIP routed through its VM. Stops the HERE SDK crash in a PairIP-stripped build, but the SDK then hangs in its constructor: HERE is virtualised, so those stubs carry part of its own logic. |  |
 | [Unlock Premium](#unlock-premium) | Unlocks the Radarbot Premium surfaces decided on the device (navigation, HERE services, offline maps, real-time traffic, speed limits, vehicle models, truck extension, night mode, background alerts, watch) by reporting every tier and feature gate as granted. Requires an APK already stripped of PairIP with RePairip. |  |
 
 </details>

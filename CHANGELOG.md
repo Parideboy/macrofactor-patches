@@ -1,3 +1,9 @@
+## [1.7.0-dev.6](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.5...v1.7.0-dev.6) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **radarbot:** keep the PairIP native-guard patch opt-in ([4b364ec](https://github.com/Parideboy/morphe-patch-bundle/commit/4b364ec364e141a2c8030b69cbb4e3877f1f9e70))
+
 ## [1.7.0-dev.5](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.4...v1.7.0-dev.5) (2026-12-15)
 
 ### ✨ New Features
