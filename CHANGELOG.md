@@ -3,10 +3,12 @@
 ### ✨ New Features
 
 * **tovo:** fill the six Statistiche dashboards from the drives the app recorded on the device and
-  merge them with what the backend serves. The device payload is period-shaped `ServerStats` built
-  from `filesDir/Drives`; the network refresh no longer overwrites it but merges into it (larger
-  numbers, fuller collections, non-blank strings), so each card shows the best of both sources and
-  no number is invented.
+  merge them with what the backend serves. The device payload is a period-shaped `ServerStats` built
+  from `filesDir/Drives`; the network refresh no longer overwrites it but merges into it, so each
+  card shows the best of both sources and no number is invented. Precedence: server payload when it
+  carries data, then the app's own cached aggregates for the fields only it knows (streak,
+  `drivenToday`, `lastSeven`), then the values computed from the device. The `locked` list is
+  always cleared so the six cards stay visible.
 
 ### 🐛 Bug Fixes
 

@@ -47,11 +47,17 @@ object DriveStats {
         val hourSeconds: Map<Int, Double>,
     )
 
+    /**
+     * [cached] is the payload the app stored for this period. Its aggregates already include the
+     * rides the app recorded on its own, so they win on conflict; the values computed here fill
+     * whatever it left blank, which is the whole payload on a fresh install.
+     */
     @JvmStatic
-    fun json(context: Context, period: Any?): String = try {
+    fun json(context: Context, period: Any?, cached: String?): String = try {
         val zone = ZoneId.systemDefault()
         val drives = load(context, zone)
-        render(drives, zone, (period as? Enum<*>)?.ordinal ?: 3)
+        val computed = render(drives, zone, (period as? Enum<*>)?.ordinal ?: 3)
+        preferred(computed, cached)
     } catch (t: Throwable) {
         // A payload the app cannot parse would blank every card; an empty one is harmless.
         android.util.Log.e(TAG, "stats payload failed", t)
@@ -60,11 +66,13 @@ object DriveStats {
 
     private const val TAG = "TovoStats"
 
+    /** Aggregates the app keeps on its own; the rest of the payload is always computed here. */
+    private val CACHE_ONLY_FIELDS = listOf("streak", "drivenToday", "lastSeven", "firstDay", "joinedAt")
+
     /**
-     * Replaces the state write the refreshed payload triggers: the server's entry is merged into the
-     * one computed on the device, so the dashboards keep whatever the backend knows and gain what
-     * only the phone recorded. Numeric fields take the larger value, collections the fuller one and
-     * strings the non-blank one.
+     * Replaces the state write the refreshed payload triggers: the server's entry wins when it
+     * carries data, and the entry computed from this phone's drives fills whatever the server left
+     * blank (or everything, when the account gets an empty payload).
      */
     @JvmStatic
     fun merge(state: Map<Any?, Any?>?, entry: Any?): Map<Any?, Any?> {
@@ -102,39 +110,57 @@ object DriveStats {
 
         val device = org.json.JSONObject(encode.invoke(json, serializer, existing) as String)
         val server = org.json.JSONObject(encode.invoke(json, serializer, incoming) as String)
-        val merged = org.json.JSONObject(device.toString())
-        for (key in server.keys()) {
-            merged.put(key, pick(device.opt(key), server.opt(key)))
+
+        // The server has priority whenever it actually serves data: a free account gets an empty
+        // payload, and then the drives recorded on this phone are what the cards should show.
+        val serverHasData = server.optInt("drives") > 0 || server.optDouble("meters") > 0.0
+        val base = org.json.JSONObject((if (serverHasData) server else device).toString())
+        val fill = if (serverHasData) device else server
+        for (key in fill.keys()) {
+            if (isBlank(base.opt(key))) base.put(key, fill.opt(key))
         }
+        // The locked list marks the cards the account has not paid for; the cards are always shown.
+        base.put("locked", org.json.JSONArray())
+
         android.util.Log.i(
             TAG,
-            "merged drives=${merged.optInt("drives")} meters=${merged.optDouble("meters")}",
+            "merged source=${if (serverHasData) "server" else "device"} " +
+                "drives=${base.optInt("drives")} meters=${base.optDouble("meters")}",
         )
-        return decode.invoke(json, serializer, merged.toString()) ?: incoming
+        return decode.invoke(json, serializer, base.toString()) ?: incoming
+    }
+
+    /** Absent, zero, blank or empty collection: a value the other side should fill in. */
+    private fun isBlank(value: Any?): Boolean = when (value) {
+        null, org.json.JSONObject.NULL -> true
+        is Number -> value.toDouble() == 0.0
+        is String -> value.isBlank()
+        is Boolean -> false
+        is org.json.JSONArray -> value.length() == 0
+        is org.json.JSONObject -> value.length() == 0
+        else -> false
+    }
+
+    /**
+     * Everything derived from drives is computed here. The cache only contributes the aggregates
+     * the app alone can know — the streak and the days it considers driven — so a stale cache can
+     * never resurrect rides that no longer exist on the device.
+     */
+    private fun preferred(computed: String, cached: String?): String {
+        if (cached.isNullOrBlank()) return computed
+        val ours = JSONObject(computed)
+        val theirs = runCatching { JSONObject(cached) }.getOrNull() ?: return computed
+        val merged = JSONObject(ours.toString())
+        for (key in CACHE_ONLY_FIELDS) {
+            val value = theirs.opt(key)
+            if (!isBlank(value)) merged.put(key, value)
+        }
+        merged.put("locked", JSONArray())
+        return merged.toString()
     }
 
     private fun readField00(className: String, name: String): Any? =
         Class.forName(className).getDeclaredField(name).apply { isAccessible = true }.get(null)
-
-    /** Larger number, fuller collection, non-blank string; a missing side defers to the other. */
-    private fun pick(current: Any?, incoming: Any?): Any {
-        if (current == null || current == org.json.JSONObject.NULL) return incoming ?: current ?: ""
-        if (incoming == null || incoming == org.json.JSONObject.NULL) return current
-        return when {
-            current is Number && incoming is Number ->
-                if (incoming.toDouble() >= current.toDouble()) incoming else current
-            current is Boolean && incoming is Boolean -> current || incoming
-            current is String && incoming is String -> if (incoming.isBlank()) current else incoming
-            current is org.json.JSONObject && incoming is org.json.JSONObject -> {
-                val a = current.optDouble("meters")
-                val b = incoming.optDouble("meters")
-                if (b >= a) incoming else current
-            }
-            current is org.json.JSONArray && incoming is org.json.JSONArray ->
-                if (incoming.length() >= current.length()) incoming else current
-            else -> incoming
-        }
-    }
 
     private fun load(context: Context, zone: ZoneId): List<Drive> {
         val dir = File(context.filesDir, "Drives")
