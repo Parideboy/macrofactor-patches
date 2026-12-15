@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0-dev.4",
+  "version": "1.7.0-dev.5",
   "patches": [
     {
       "name": "Disable PairIP license check",
@@ -29,9 +29,35 @@
       "options": []
     },
     {
+      "name": "Disable PairIP native guards",
+      "description": "Repoints the ExecuteProgram import of libheresdk.so/libquickjs.so at libc and neutralises the .plt stubs PairIP routed through its VM, so the HERE SDK and the embedded JavaScript engine load in a PairIP-stripped build. Apply together with Unlock Premium.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vialsoft.radarbot_free",
+          "name": "Radarbot",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C8102E",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.35.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlock Premium",
       "description": "Unlocks the Radarbot Premium surfaces decided on the device (navigation, HERE services, offline maps, real-time traffic, speed limits, vehicle models, truck extension, night mode, background alerts, watch) by reporting every tier and feature gate as granted. Requires an APK already stripped of PairIP with RePairip.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {

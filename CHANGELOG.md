@@ -1,3 +1,9 @@
+## [1.7.0-dev.5](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.4...v1.7.0-dev.5) (2026-12-15)
+
+### ✨ New Features
+
+* **radarbot:** keep HERE SDK alive by disabling PairIP native guards ([5fefba0](https://github.com/Parideboy/morphe-patch-bundle/commit/5fefba0e32a779ebbfe6441b2914e30430fd1c6d))
+
 ## [1.7.0-dev.4](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2026-12-15)
 
 ### 🐛 Bug Fixes
