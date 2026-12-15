@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T09:55:00",
-  "description": "## [1.7.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **tractive:** keep the descriptor's trailing semicolon out of the smali template ([0c6f0ff](https://github.com/Parideboy/morphe-patch-bundle/commit/0c6f0ff4852c28e624e7279bc7541200b666f059))",
-  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.7.0-dev.2/patches-1.7.0-dev.2.mpp",
+  "created_at": "2026-12-15T12:20:04",
+  "description": "## [1.7.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-15)\n\n### ✨ New Features\n\n* **radarbot:** add Unlock Premium patch ([d49a359](https://github.com/Parideboy/morphe-patch-bundle/commit/d49a359c065614ff8f39dd580b57585961d18715))",
+  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.7.0-dev.3/patches-1.7.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.2"
+  "version": "1.7.0-dev.3"
 }

@@ -1,3 +1,9 @@
+## [1.7.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2026-12-15)
+
+### ✨ New Features
+
+* **radarbot:** add Unlock Premium patch ([d49a359](https://github.com/Parideboy/morphe-patch-bundle/commit/d49a359c065614ff8f39dd580b57585961d18715))
+
 ## [1.7.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-15)
 
 ### 🐛 Bug Fixes
