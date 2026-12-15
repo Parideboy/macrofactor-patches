@@ -1,3 +1,9 @@
+## [1.7.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3...v1.7.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **tractive:** add Unlock Premium patch ([fbf8cd8](https://github.com/Parideboy/morphe-patch-bundle/commit/fbf8cd8b68dda1225d9094faa6b05f59e9db5369))
+
 ## [1.6.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.2...v1.6.3) (2026-12-15)
 
 ### ✨ New Features
