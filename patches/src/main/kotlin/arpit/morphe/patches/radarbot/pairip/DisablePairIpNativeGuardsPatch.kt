@@ -17,20 +17,23 @@ import arpit.morphe.patches.radarbot.shared.Constants.COMPATIBILITY_RADARBOT
  *   #01 libheresdk.so (…+0x20f70c8)   #04 linker64 (__dl__ZN6soinfo17call_constructorsEv)
  * ```
  *
- * This patch repoints the import and neutralises every guard stub, which is what makes Maps work in
- * a re-signed build. See [bypassPairIpGuards] for the two edits.
+ * This patch repoints the import and neutralises every such stub. See [bypassPairIpGuards].
  *
- * The rest of the patch bundle still assumes the APK went through RePairip first — there the guards
- * are dead code, so patching them is safe. On an APK that still has PairIP, this patch removes the
- * only thing keeping HERE running and does nothing useful.
+ * **Not default on: it stops the crash but freezes the app.** Those stubs are not only integrity
+ * guards — HERE is genuinely virtualised, so part of its own logic runs inside `ExecuteProgram`.
+ * Zeroing them lets `dlopen` finish, then the HERE constructor spins forever filling registration
+ * tables that never get populated (`debuggerd -b`: main thread in `call_constructors`, hash-probe
+ * loop at `libheresdk+0x4e4db9c`). Kept for reference: with a working `libpairipcore.so`
+ * replacement this is the correct shape of the fix.
  */
 @Suppress("unused")
 val disablePairIpNativeGuardsPatch = resourcePatch(
     name = "Disable PairIP native guards",
     description = "Repoints the ExecuteProgram import of libheresdk.so/libquickjs.so at libc and " +
-        "neutralises the .plt stubs PairIP routed through its VM, so the HERE SDK and the embedded " +
-        "JavaScript engine load in a PairIP-stripped build. Apply together with Unlock Premium.",
-    default = true,
+        "neutralises the .plt stubs PairIP routed through its VM. Stops the HERE SDK crash in a " +
+        "PairIP-stripped build, but the SDK then hangs in its constructor: HERE is virtualised, so " +
+        "those stubs carry part of its own logic.",
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_RADARBOT)
 

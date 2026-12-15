@@ -40,9 +40,11 @@ private val FEATURE_GATE_PARAMETERS = listOf("Z", "[Ljava/lang/String;")
  * The APK must already be PairIP-stripped (see `Constants`), because PairIP crashes any re-signed
  * build in native code before the patch could ever run.
  *
- * `libheresdk.so` and `libquickjs.so` are PairIP-virtualized too, so on a stripped build the HERE
- * SDK dies in `call_constructors` the moment the map is opened. Enable
- * `disablePairIpNativeGuardsPatch` as well — without it this patch only helps the non-HERE screens.
+ * **Maps cannot be fixed from a patch.** `libheresdk.so` is PairIP-virtualized: part of HERE's own
+ * logic runs inside `libpairipcore`'s VM. Keep the VM and it kills any modified dex (verified: a
+ * single flipped byte in `classes4.dex`, signature block untouched and bind-mounted, still faults
+ * in the VM at `libpairipcore+0x7c3bc`); drop the VM and HERE either faults in `call_constructors`
+ * or hangs there forever. Non-HERE surfaces (alerts, settings, lists) do work.
  */
 @Suppress("unused")
 val unlockPremiumPatch = bytecodePatch(
@@ -51,7 +53,7 @@ val unlockPremiumPatch = bytecodePatch(
         "services, offline maps, real-time traffic, speed limits, vehicle models, truck " +
         "extension, night mode, background alerts, watch) by reporting every tier and feature " +
         "gate as granted. Requires an APK already stripped of PairIP with RePairip.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_RADARBOT)
 
