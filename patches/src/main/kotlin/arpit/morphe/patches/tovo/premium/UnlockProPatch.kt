@@ -42,8 +42,9 @@ val unlockProPatch = bytecodePatch(
     name = "Unlock Pro",
     description = "Unlocks Tovo Pro surfaces computed on the device (paywall bypass, Pro badge, " +
         "garage and tracking features gated behind the subscription) by reporting the Superwall " +
-        "subscription as active and running the app's paywall callbacks immediately. Features " +
-        "Tovo serves only to subscribed accounts from its backend can still stay locked.",
+        "subscription as active and running the app's paywall callbacks immediately. The six " +
+        "Statistiche dashboards are filled from the drives Tovo already recorded on the device. " +
+        "Features Tovo serves only to subscribed accounts from its backend can still stay locked.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TOVO)
@@ -114,40 +115,6 @@ val unlockProPatch = bytecodePatch(
                     .contains("SharedPreferences;->getString")
         } ?: throw PatchException("stats cache loader no longer reads a JSON string from prefs")
 
-        // Proves whether the seeded payload came back as a ServerStats at all.
-        val decodedCast = instructions.indices.firstOrNull { index ->
-            index > cachedJson &&
-                instructions[index].opcode == Opcode.CHECK_CAST &&
-                (instructions[index] as ReferenceInstruction).reference
-                    .toString()
-                    .contains("Lcom/worldexia/convoy/main/ServerStats;")
-        }
-        if (decodedCast != null) {
-            val register = (instructions[decodedCast] as OneRegisterInstruction).registerA
-            statsLoader.addInstructions(
-                decodedCast + 1,
-                "invoke-static {v$register}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V",
-            )
-        }
-
-        // The deserialize call is wrapped in a `catchall` that swallows its throwable, so a payload
-        // the serializer rejects fails silently. Forward it to the extension's log.
-        val exceptionIndex = instructions.indices.firstOrNull { index ->
-            instructions[index].opcode == Opcode.MOVE_EXCEPTION &&
-                (instructions.getOrNull(index + 1) as? ReferenceInstruction)
-                    ?.reference
-                    ?.toString()
-                    ?.contains("Lhs5;") == true
-        }
-        if (exceptionIndex != null) {
-            val register = (instructions[exceptionIndex] as OneRegisterInstruction).registerA
-            statsLoader.addInstructions(
-                exceptionIndex + 1,
-                "invoke-static {v$register}, Larpit/morphe/extension/tovo/DriveStats;->logError(Ljava/lang/Throwable;)V",
-            )
-        }
-
-        // Confirms the seeded JSON is what the decode receives.
         // The loop has already reused `p0` for its map, so the context comes from `fi6`'s own
         // static field, which this method assigns a few instructions earlier.
         val jsonRegister = (instructions[cachedJson] as OneRegisterInstruction).registerA
@@ -158,8 +125,6 @@ val unlockProPatch = bytecodePatch(
                 sget-object v$contextRegister, Lfi6;->g:Landroid/content/Context;
                 invoke-static {v$contextRegister, v1}, Larpit/morphe/extension/tovo/DriveStats;->json(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/String;
                 move-result-object v$jsonRegister
-                move-object/from16 v$contextRegister, v$jsonRegister
-                invoke-static {v$contextRegister}, Larpit/morphe/extension/tovo/DriveStats;->tryDecode(Ljava/lang/String;)V
             """.trimIndent(),
         )
 
@@ -168,17 +133,9 @@ val unlockProPatch = bytecodePatch(
         // even while the payload is still the free-account one.
         // Only low registers encode in the 35c invoke form, so the argument is copied into `v0`
         // first; the body overwrites `v0` right after.
-        StatsSectionsFingerprint.method.addInstructionsAtLabel(
-            0,
-            """
-                move-object/from16 v0, p2
-                invoke-static {v0}, Larpit/morphe/extension/tovo/DriveStats;->probe(Ljava/lang/Object;)V
-            """.trimIndent(),
-        )
-
-        // The backend refresh publishes the free-account payload into the same state the cards
-        // read, overwriting the seeded one a moment after startup. Dropping the merge leaves the
-        // state as the cache load left it; the network result is still cached to prefs.
+        // The backend refresh publishes its payload into the same state the cards read. Instead of
+        // letting it overwrite the device-computed entry, the write merges both: the dashboards keep
+        // whatever the server knows and gain what only the phone recorded.
         val merge = StatsNetworkMergeFingerprint.method
         val mergeInstructions = merge.implementation?.instructions?.toList()
             ?: throw PatchException("stats refresh has no body to patch")
@@ -189,8 +146,10 @@ val unlockProPatch = bytecodePatch(
                     .toString()
                     .contains("Lgz3;->Y(Ljava/util/Map;Lrw4;)Ljava/util/Map;")
         } ?: throw PatchException("stats refresh no longer merges a single entry into the state")
-        merge.replaceInstructions(mergeIndex, "move-object v2, v2")
-        merge.replaceInstructions(mergeIndex + 1, "nop")
+        merge.replaceInstructions(
+            mergeIndex,
+            "invoke-static {v2, v3}, Larpit/morphe/extension/tovo/DriveStats;->merge(Ljava/util/Map;Ljava/lang/Object;)Ljava/util/Map;",
+        )
 
         // `pz.emit` clears the stats state and drops the cached JSON on every emission, wiping the
         // seeded payload moments after startup. Neutralising that write keeps the computed entry.
@@ -222,13 +181,6 @@ val unlockProPatch = bytecodePatch(
         } ?: throw PatchException("stats accessor no longer compares the payload against the period")
         val resultRegister = (periodInstructions[resultIndex] as OneRegisterInstruction).registerA
         forPeriod.replaceInstructions(resultIndex, "const/4 v$resultRegister, 0x1")
-        forPeriod.addInstructionsAtLabel(
-            0,
-            """
-                move-object/from16 v0, p0
-                invoke-static {v0}, Larpit/morphe/extension/tovo/DriveStats;->probeMap(Ljava/lang/Object;)V
-            """.trimIndent(),
-        )
 
     }
 }

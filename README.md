@@ -1,19 +1,31 @@
-# 👋🧩 MacroFactor Morphe Patches
+# 👋🧩 Morphe Patch Bundle
 
 ## ❓ About
 
-Morphe patches for **MacroFactor** (`com.sbs.diet`) only — forked from
-[Beyonder Morphe Patches](https://github.com/callMeBeyonder/morphe-patches), stripped down
-to the MacroFactor patches with the release pipeline intact.
+A personal [Morphe](https://morphe.software) patch bundle for the Android apps I patch, each one
+in its own package:
+
+| App | Package | Patch |
+| --- | --- | --- |
+| **Tovo** | `com.worldexia.convoy` | Unlock Pro |
+| **MacroFactor** | `com.sbs.diet` | Unlock Premium (Root) |
+| **MacroFactor Workouts** | `com.sbs.workouts` | Unlock Premium |
+| **Hevy** | `com.hevyapp.hevy` | Unlock Pro |
+| **Targapp** | `com.targapp.targapp` | Unlock Pro |
+
+Every patch unlocks only what the app decides on the device. Anything the app's backend serves
+exclusively to paying accounts (cloud storage, Pro downloads, account-scoped limits, attestation)
+stays locked.
 
 > [!IMPORTANT]
-> **Root required.** MacroFactor is shielded by Google Play PairIP and its premium/unlock
-> patches also spoof the signing certificate hash, so the patched build must be mounted over
-> the genuine Play-signed install (`requireRootMount`) — a normal sideload will not run.
+> **MacroFactor needs root.** MacroFactor is shielded by Google Play PairIP and its premium patch
+> also spoofs the signing certificate hash, so the patched build must be mounted over the genuine
+> Play-signed install (`requireRootMount`) — a normal sideload will not run. The other patches work
+> as re-signed sideloads.
 
 ### How to use these patches
 
-Click here to add these patches to Morphe: https://morphe.software/add-source?github=Parideboy/macrofactor-patches
+Click here to add these patches to Morphe: https://morphe.software/add-source?github=Parideboy/morphe-patch-bundle
 
 ## 🩹 Patches list
 

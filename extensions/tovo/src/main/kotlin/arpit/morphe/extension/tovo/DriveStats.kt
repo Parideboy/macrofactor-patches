@@ -51,81 +51,89 @@ object DriveStats {
     fun json(context: Context, period: Any?): String = try {
         val zone = ZoneId.systemDefault()
         val drives = load(context, zone)
-        val payload = render(drives, zone, (period as? Enum<*>)?.ordinal ?: 3)
-        runCatching { File(context.filesDir, "stats_probe.json").writeText(payload) }
-        android.util.Log.i(
-            TAG,
-            "drives=${drives.size} period=$period meters=${drives.sumOf { it.meters }} " +
-                "bytes=${payload.length}",
-        )
-        payload
+        render(drives, zone, (period as? Enum<*>)?.ordinal ?: 3)
     } catch (t: Throwable) {
-        android.util.Log.e(TAG, "payload failed, falling back to an empty one", t)
         // A payload the app cannot parse would blank every card; an empty one is harmless.
+        android.util.Log.e(TAG, "stats payload failed", t)
         """{"locked":[]}"""
     }
 
     private const val TAG = "TovoStats"
 
-    /** Surfaces the reason a seeded payload was rejected, which the app otherwise swallows. */
-    @JvmStatic
-    fun logError(t: Throwable?) {
-        android.util.Log.e(TAG, "deserialize rejected: " + t, t)
-    }
-
-    /** Dumps the stats state the accessor reads, to tell a wiped map from a rejected payload. */
-    @JvmStatic
-    fun probeMap(period: Any?) {
-        val ordinal = (period as? Enum<*>)?.ordinal
-        val state = runCatching {
-            val holder = Class.forName("fi6").getDeclaredField("b").apply { isAccessible = true }.get(null)
-            holder?.javaClass?.getMethod("getValue")?.invoke(holder) as? Map<*, *>
-        }.getOrElse { null }
-        val keys = state?.entries?.joinToString(",") { (key, value) ->
-            val name = (key as? Enum<*>)?.ordinal?.toString() ?: "?"
-            "$name=${if (value == null) "null" else "set"}"
-        }
-        android.util.Log.i(TAG, "state period=$ordinal size=${state?.size} [$keys]")
-    }
-
     /**
-     * Decodes the payload through the app's own Json and ServerStats serializer, so a rejection
-     * reports the field kotlinx objects to instead of being swallowed by the app's catchall.
+     * Replaces the state write the refreshed payload triggers: the server's entry is merged into the
+     * one computed on the device, so the dashboards keep whatever the backend knows and gain what
+     * only the phone recorded. Numeric fields take the larger value, collections the fuller one and
+     * strings the non-blank one.
      */
     @JvmStatic
-    fun tryDecode(payload: String) {
-        try {
-            val json = Class.forName("fi6").getDeclaredField("h").apply { isAccessible = true }.get(null)
-                ?: throw IllegalStateException("fi6.h is null")
-            val companion = Class.forName("com.worldexia.convoy.main.j0")
-                .getField("Companion").get(null)
-            val serializer = companion.javaClass.getMethod("serializer").invoke(companion)
-            val decode = json.javaClass.methods.firstOrNull { it.name == "b" && it.parameterCount == 2 }
-                ?: throw IllegalStateException("no decode method on ${json.javaClass.name}")
-            val stats = decode.invoke(json, serializer, payload)
-            android.util.Log.i(TAG, "decode ok: $stats")
+    fun merge(state: Map<Any?, Any?>?, entry: Any?): Map<Any?, Any?> {
+        if (state == null || entry == null) return state ?: emptyMap()
+        return try {
+            val key = readField(entry, "a")
+            val incoming = readField(entry, "b")
+            val existing = state[key]
+            val merged = when {
+                existing == null -> incoming
+                incoming == null -> existing
+                else -> mergeStats(existing, incoming)
+            }
+            LinkedHashMap(state).apply { put(key, merged) }
         } catch (t: Throwable) {
-            val cause = (t as? java.lang.reflect.InvocationTargetException)?.targetException ?: t
-            android.util.Log.e(TAG, "decode failed: $cause")
+            android.util.Log.e(TAG, "stats merge failed", t)
+            state
         }
     }
 
-    /** Logs what the renderer actually receives, so a rejected payload is visible in logcat. */
-    @JvmStatic
-    fun probe(stats: Any?) {
-        if (stats == null) {
-            android.util.Log.i(TAG, "render stats=null")
-            return
+    private fun readField(target: Any, name: String): Any? =
+        target.javaClass.getField(name).get(target)
+
+    private fun appClass(name: String): Class<*> = Class.forName(name)
+
+    private fun mergeStats(existing: Any, incoming: Any): Any {
+        val json = readField00("fi6", "h") ?: return incoming
+        val companion = appClass("com.worldexia.convoy.main.ServerStats")
+            .getField("Companion").get(null) ?: return incoming
+        val serializer = companion.javaClass.getMethod("serializer").invoke(companion) ?: return incoming
+        val encode = json.javaClass.methods.firstOrNull { it.name == "d" && it.parameterCount == 2 }
+            ?: return incoming
+        val decode = json.javaClass.methods.firstOrNull { it.name == "b" && it.parameterCount == 2 }
+            ?: return incoming
+
+        val device = org.json.JSONObject(encode.invoke(json, serializer, existing) as String)
+        val server = org.json.JSONObject(encode.invoke(json, serializer, incoming) as String)
+        val merged = org.json.JSONObject(device.toString())
+        for (key in server.keys()) {
+            merged.put(key, pick(device.opt(key), server.opt(key)))
         }
-        val fields = listOf("a", "b", "c", "f", "g", "h", "i", "q", "r", "v", "w", "x", "y", "z", "F")
-        val values = fields.joinToString(" ") { name ->
-            val value = runCatching {
-                stats.javaClass.getField(name).get(stats)
-            }.getOrElse { "?" }
-            val shown = if (value is Collection<*>) "size=${value.size}" else "$value"
-            "$name=$shown"
+        android.util.Log.i(
+            TAG,
+            "merged drives=${merged.optInt("drives")} meters=${merged.optDouble("meters")}",
+        )
+        return decode.invoke(json, serializer, merged.toString()) ?: incoming
+    }
+
+    private fun readField00(className: String, name: String): Any? =
+        Class.forName(className).getDeclaredField(name).apply { isAccessible = true }.get(null)
+
+    /** Larger number, fuller collection, non-blank string; a missing side defers to the other. */
+    private fun pick(current: Any?, incoming: Any?): Any {
+        if (current == null || current == org.json.JSONObject.NULL) return incoming ?: current ?: ""
+        if (incoming == null || incoming == org.json.JSONObject.NULL) return current
+        return when {
+            current is Number && incoming is Number ->
+                if (incoming.toDouble() >= current.toDouble()) incoming else current
+            current is Boolean && incoming is Boolean -> current || incoming
+            current is String && incoming is String -> if (incoming.isBlank()) current else incoming
+            current is org.json.JSONObject && incoming is org.json.JSONObject -> {
+                val a = current.optDouble("meters")
+                val b = incoming.optDouble("meters")
+                if (b >= a) incoming else current
+            }
+            current is org.json.JSONArray && incoming is org.json.JSONArray ->
+                if (incoming.length() >= current.length()) incoming else current
+            else -> incoming
         }
-        android.util.Log.i(TAG, "render ${stats.javaClass.simpleName} $values")
     }
 
     private fun load(context: Context, zone: ZoneId): List<Drive> {
@@ -269,6 +277,7 @@ object DriveStats {
             append(""""bars":[$bars],""")
             append(""""hourSeconds":[${hour.joinToString(",") { it.toString() }}],""")
             append(""""weekdaySeconds":[${weekday.joinToString(",") { it.toString() }}],""")
+            append(""""speedSeconds":[0.0],""")
             append(""""drivingDays":[$drivingDays],""")
             append(""""longestEver":${longest?.let { best(it.meters, it.seconds, LocalDateTime.ofInstant(it.start, zone).toLocalDate(), it.id) } ?: "null"},""")
             append(""""longestTime":${longestTime?.let { best(it.meters, it.seconds, LocalDateTime.ofInstant(it.start, zone).toLocalDate(), it.id) } ?: "null"},""")

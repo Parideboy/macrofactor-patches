@@ -1,3 +1,106 @@
+## [1.6.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.2...v1.6.3) (2026-12-15)
+
+### ✨ New Features
+
+* **tovo:** fill the six Statistiche dashboards from the drives the app recorded on the device and
+  merge them with what the backend serves. The device payload is period-shaped `ServerStats` built
+  from `filesDir/Drives`; the network refresh no longer overwrites it but merges into it (larger
+  numbers, fuller collections, non-blank strings), so each card shows the best of both sources and
+  no number is invented.
+
+### 🐛 Bug Fixes
+
+* **tovo:** give `firstDay` and `Best.shape` real values; a null there makes the serializer drop
+  the whole object, leaving the stats state empty
+* **tovo:** include `speedSeconds` (required `List<Double>`) in the payload
+* **tovo:** keep the seeded state — the cache reload is replaced by the device payload and the
+  collector that clears the stats map on every emission is neutralised
+* **tovo:** accept the seeded payload for every period by pinning the accessor's period check
+
+## [1.6.3-dev.17](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.16...v1.6.3-dev.17) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** decode the payload through the app's own serializer to surface why it was rejected
+
+## [1.6.3-dev.16](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.15...v1.6.3-dev.16) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** move the rejection log past the catch label so it actually runs
+
+## [1.6.3-dev.15](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.14...v1.6.3-dev.15) (2026-12-15)
+
+### 🔧 Chores
+
+* **tovo:** log the decoded `ServerStats` to locate where the seeded entry is lost
+
+## [1.6.3-dev.14](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.13...v1.6.3-dev.14) (2026-12-15)
+
+### 🔧 Chores
+
+* **tovo:** log the throwable the stats deserializer rejects
+
+## [1.6.3-dev.13](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.12...v1.6.3-dev.13) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** give `firstDay` and `Best.shape` real values so the payload deserialises
+
+## [1.6.3-dev.12](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.11...v1.6.3-dev.12) (2026-12-15)
+
+### 🔧 Chores
+
+* **tovo:** dump the stats state map to tell a wiped map from a rejected payload
+
+## [1.6.3-dev.11](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.10...v1.6.3-dev.11) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** force the accessor's period comparison to pass
+
+## [1.6.3-dev.10](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.9...v1.6.3-dev.10) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** build the seeded payload for the period the cache loader is filling
+
+## [1.6.3-dev.9](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.8...v1.6.3-dev.9) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** probe the payload with real registers; the inline compiler rejects pseudo-registers
+
+## [1.6.3-dev.8](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.7...v1.6.3-dev.8) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** retry the card unlock with a real register
+
+## [1.6.3-dev.7](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.6...v1.6.3-dev.7) (2026-12-15)
+
+### 🔧 Chores
+
+* **tovo:** log the `ServerStats` fields the renderer receives
+
+## [1.6.3-dev.6](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.5...v1.6.3-dev.6) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** keep the collector from clearing the stats state and its cached JSON
+
+## [1.6.3-dev.5](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.4...v1.6.3-dev.5) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** drop the network merge that overwrote the seeded stats
+
+## [1.6.3-dev.4](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3-dev.3...v1.6.3-dev.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tovo:** unlock the Statistiche cards while the payload is still the free-account one
+
 ## [1.6.0-dev.3](https://github.com/Parideboy/macrofactor-patches/compare/v1.6.0-dev.2...v1.6.0-dev.3) (2026-12-14)
 
 ### 🐛 Bug Fixes
