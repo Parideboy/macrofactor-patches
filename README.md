@@ -30,7 +30,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0-dev.6](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.7.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v1.7.0-dev.5](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
 <details open>
 <summary>📦 Tractive&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -44,22 +44,6 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 |----------|----------------|-----------|
 | [Disable PairIP license check](#disable-pairip-license-check) | Stops PairIP's licensing wrap from checking the APK signature, so a patched (re-signed) build keeps running instead of shutting itself down. |  |
 | [Unlock Premium](#unlock-premium) | Unlocks the Tractive Premium surfaces computed on the device (Pro badge, paywall bypass, history, fence, radar and activity screens) by reporting the stored subscription as ACTIVE on the PREMIUM plan. Features Tractive serves only to subscribed accounts from its backend can still stay locked. |  |
-
-</details>
-
-<details open>
-<summary>📦 Radarbot&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 9.35.31 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Disable PairIP native guards](#disable-pairip-native-guards) | Repoints the ExecuteProgram import of libheresdk.so/libquickjs.so at libc and neutralises the .plt stubs PairIP routed through its VM. Stops the HERE SDK crash in a PairIP-stripped build, but the SDK then hangs in its constructor: HERE is virtualised, so those stubs carry part of its own logic. |  |
-| [Unlock Premium](#unlock-premium) | Unlocks the Radarbot Premium surfaces decided on the device (navigation, HERE services, offline maps, real-time traffic, speed limits, vehicle models, truck extension, night mode, background alerts, watch) by reporting every tier and feature gate as granted. Requires an APK already stripped of PairIP with RePairip. |  |
 
 </details>
 
@@ -134,6 +118,33 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 </details>
 
 <!-- PATCHES_END -->
+
+## 🧩 Root modules
+
+Patches cannot cover everything: some apps verify their own dex (PairIP) or gate features in a way
+only the app data decides. Those get a root module instead.
+
+### Radarbot Premium (data-side, KernelSU / Magisk)
+
+`modules/radarbot-premium/` grants Radarbot's `pro_access`, `gold_access` and `truck_access` by
+writing the app's own data — the APK stays the genuine Play-signed build, PairIP and HERE untouched.
+
+1. Install [KernelSU](https://kernelsu.org) (or Magisk) and confirm root works.
+2. Copy the module to the device and flash it:
+   `adb push modules/radarbot-premium/radarbot-premium.zip /data/local/tmp/`
+   then in KernelSU → Modules → *Install from storage* pick that zip (Magisk: `magisk --install-module /data/local/tmp/radarbot-premium.zip`).
+   The unpacked folder works too: `adb push modules/radarbot-premium /data/adb/modules/radarbot-premium/`.
+3. Reboot. `service.sh` waits for Radarbot's data dir, sets `PRO_UPGRADE_PREF_KEY=true` and re-keys
+   the cached RevenueCat entitlement onto the anonymous id the SDK currently uses.
+4. Open Radarbot: Premium, Gold and Truck features are unlocked. The script re-applies on every
+   boot, so app updates do not take the unlock away.
+
+Verification and logs: `/data/adb/modules/radarbot-premium/run.log` (what the service did on boot)
+and `/data/local/tmp/radarbot-module.log` (launch-side output).
+
+Uninstall: remove the module in KernelSU/Magisk and reboot — `uninstall.sh` also drops the iptables
+rule and the log file. Nothing in the app is modified permanently, so a reinstall of Radarbot starts
+clean.
 
 ### 🛠️ Building locally
 

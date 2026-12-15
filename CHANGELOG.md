@@ -1,3 +1,19 @@
+## [1.7.0](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3...v1.7.0) (2026-12-15)
+
+### ✨ New Features
+
+* **radarbot:** ship the Radarbot Premium root module (`modules/radarbot-premium`) — KernelSU/Magisk, data-side unlock, APK left Play-signed
+
+### 🐛 Bug Fixes
+
+* **tovo:** count recorded drives again — the saved drive files carry place names in `from`/`to`, so the stats parser now reads the clock from the fixes instead of those fields
+* **tovo:** fill `climbedMeters` from positive altitude deltas and `speedSeconds` with real per-band time (8 bands × 20 km/h)
+* **tovo:** compute a real period-over-period `change` instead of `0.0`
+
+### 🗑️ Removals
+
+* **radarbot:** remove the PairIP and Unlock Premium patches — PairIP makes any dex edit crash at runtime, so the root module replaces them
+
 ## [1.7.0-dev.6](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0-dev.5...v1.7.0-dev.6) (2026-12-15)
 
 ### 🐛 Bug Fixes
