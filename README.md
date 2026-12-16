@@ -30,7 +30,23 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0-dev.5](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.7.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v1.8.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.8.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
+<details open>
+<summary>📦 OBDeleven (legacy)&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.18.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable PairIP license check](#disable-pairip-license-check) | Stops PairIP's licensing wrap from checking the APK signature, so a patched (re-signed) build keeps running instead of shutting itself down. |  |
+| [Unlock PRO](#unlock-pro) | Reports the ULTIMATE plan to the legacy OBDeleven app's subscription mapper, unlocking the PRO surfaces it decides on-device (profile badge, paywall bypass, ad-free layout, one-click-app list). Credits and backend-executed work still need a real subscription. |  |
+
+</details>
+
 <details open>
 <summary>📦 Tractive&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -44,6 +60,21 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 |----------|----------------|-----------|
 | [Disable PairIP license check](#disable-pairip-license-check) | Stops PairIP's licensing wrap from checking the APK signature, so a patched (re-signed) build keeps running instead of shutting itself down. |  |
 | [Unlock Premium](#unlock-premium) | Unlocks the Tractive Premium surfaces computed on the device (Pro badge, paywall bypass, history, fence, radar and activity screens) by reporting the stored subscription as ACTIVE on the PREMIUM plan. Features Tractive serves only to subscribed accounts from its backend can still stay locked. |  |
+
+</details>
+
+<details open>
+<summary>📦 OBDeleven&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 0.108.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock PRO](#unlock-pro) | Reports the ULTIMATE plan to the app's own subscription mapper, unlocking the PRO surfaces it decides on-device (PRO badge, paywall bypass, ad-free layout, online one-click-app list, crash-data and mileage-check sheets). Credits and anything the OBDeleven backend executes for paying accounts still need a real subscription. |  |
 
 </details>
 

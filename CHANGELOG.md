@@ -1,3 +1,9 @@
+## [1.8.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0...v1.8.0-dev.1) (2026-12-16)
+
+### ✨ New Features
+
+* **obdeleven:** unlock PRO on both installed OBDeleven apps ([c427b7d](https://github.com/Parideboy/morphe-patch-bundle/commit/c427b7d4aea1ea8b851bb4aa36520f4942a4ff25))
+
 ## [1.7.0](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.6.3...v1.7.0) (2026-12-15)
 
 ### ✨ New Features
