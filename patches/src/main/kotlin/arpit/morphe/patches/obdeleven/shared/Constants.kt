@@ -25,23 +25,4 @@ object Constants {
         )
     )
 
-    /**
-     * OBDeleven legacy app (`com.voltasit.obdeleven.basic`, still installed next to the new one,
-     * same FREE / PRO / LIFETIME_PRO / ULTIMATE tiers).
-     *
-     * This build *is* PairIP-wrapped (`com.pairip.application.Application` +
-     * `libpairipcore.so`), so it needs `Disable PairIP license check` alongside the unlock.
-     */
-    val COMPATIBILITY_OBDELEVEN_BASIC = Compatibility(
-        name = "OBDeleven (legacy)",
-        packageName = "com.voltasit.obdeleven.basic",
-        apkFileType = ApkFileType.APKS,
-        appIconColor = 0x123A63,
-        targets = listOf(
-            AppTarget(
-                // versionName of the 2.18.0 install (versionCode 426, targetSdk 36).
-                version = "2.18.0"
-            )
-        )
-    )
 }

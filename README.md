@@ -177,6 +177,32 @@ Uninstall: remove the module in KernelSU/Magisk and reboot — `uninstall.sh` al
 rule and the log file. Nothing in the app is modified permanently, so a reinstall of Radarbot starts
 clean.
 
+### OBDeleven PRO (APK mount, KernelSU / Magisk)
+
+`modules/obdeleven-premium/` mounts the `Unlock PRO` build over `com.voltasit.obdeleven`'s Play-signed
+`base.apk` instead of installing it. The backend receives Play's signature hash and Play Integrity
+tokens unchanged — a plain re-signed APK works too, but it loses both and stops receiving Play
+updates.
+
+The module is the same one Morphe Manager generates for a root install; this copy is the template
+with the package name and paths filled in. It needs two files that are not in git (they are build
+outputs, ~120 MB):
+
+- `com.voltasit.obdeleven.apk` — the patched base APK (`./gradlew :patches:test -Papk=<base.apk>
+  -Pmpp=<bundle>.mpp -Pdump=<out.apk>`)
+- `com.voltasit.obdeleven-stock.apk` — the untouched Play base APK, pulled with
+  `pm path com.voltasit.obdeleven`
+
+Drop both into the module folder, zip it, flash in KernelSU/Magpie and reboot; `stock-paths.txt`
+is rewritten at install time by Manager, so a hand-made module resolves the installed path itself.
+`service.sh` re-applies the mount per process on every boot (Treat Wheel hides it from other apps)
+and reports failures through the module description / `action.sh`.
+
+`com.voltasit.obdeleven.basic` (the legacy app) has **no** patch and no module on purpose: it is
+PairIP-wrapped, and a re-signed build dies with `SIGSEGV` in `libpairipcore.so` even when its dex is
+left untouched — the wrapper rejects the certificate, not just the bytecode. Mounting the stock
+build keeps it working; there is no local code path to unlock its plan.
+
 ### 🛠️ Building locally
 
 Prerequisites: JDK 21, an Android SDK (platform + build-tools), and a GitHub personal access
