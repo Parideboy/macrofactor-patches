@@ -1,3 +1,9 @@
+## [1.8.0-dev.4](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.3...v1.8.0-dev.4) (2026-12-17)
+
+### ✨ New Features
+
+* **targapp:** support 4.10.1 and 4.10.2 ([2b7e3e0](https://github.com/Parideboy/morphe-patch-bundle/commit/2b7e3e0291c854a25ad3642f434f4e5bdf927c9c))
+
 ## [1.8.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-17)
 
 ### ✨ New Features

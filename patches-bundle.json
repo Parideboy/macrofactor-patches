@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T14:54:37",
-  "description": "## [1.8.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-17)\n\n### ✨ New Features\n\n* **obdeleven:** two mount modules, one per app ([a8ed2f1](https://github.com/Parideboy/morphe-patch-bundle/commit/a8ed2f1a73ec47b88f9fe294b9cea5fb72e690ed))",
-  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.8.0-dev.3/patches-1.8.0-dev.3.mpp",
+  "created_at": "2026-12-17T17:06:35",
+  "description": "## [1.8.0-dev.4](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.3...v1.8.0-dev.4) (2026-12-17)\n\n### ✨ New Features\n\n* **targapp:** support 4.10.1 and 4.10.2 ([2b7e3e0](https://github.com/Parideboy/morphe-patch-bundle/commit/2b7e3e0291c854a25ad3642f434f4e5bdf927c9c))",
+  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.8.0-dev.4/patches-1.8.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.8.0-dev.3"
+  "version": "1.8.0-dev.4"
 }
