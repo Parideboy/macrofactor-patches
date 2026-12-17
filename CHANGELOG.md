@@ -1,3 +1,9 @@
+## [1.8.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-17)
+
+### ✨ New Features
+
+* **obdeleven:** two mount modules, one per app ([a8ed2f1](https://github.com/Parideboy/morphe-patch-bundle/commit/a8ed2f1a73ec47b88f9fe294b9cea5fb72e690ed))
+
 ## [1.8.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-17)
 
 ### ✨ New Features
