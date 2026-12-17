@@ -30,23 +30,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.8.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
-<details open>
-<summary>📦 OBDeleven (legacy)&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 2.18.0 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Disable PairIP license check](#disable-pairip-license-check) | Stops PairIP's licensing wrap from checking the APK signature, so a patched (re-signed) build keeps running instead of shutting itself down. |  |
-| [Unlock PRO](#unlock-pro) | Reports the ULTIMATE plan to the legacy OBDeleven app's subscription mapper, unlocking the PRO surfaces it decides on-device (profile badge, paywall bypass, ad-free layout, one-click-app list). Credits and backend-executed work still need a real subscription. |  |
-
-</details>
-
+> **[v1.8.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/releases/tag/v1.8.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
 <details open>
 <summary>📦 Tractive&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>

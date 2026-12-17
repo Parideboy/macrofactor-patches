@@ -1,3 +1,9 @@
+## [1.8.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-17)
+
+### ✨ New Features
+
+* **obdeleven:** drop the legacy patches, ship the mount module ([002f3d5](https://github.com/Parideboy/morphe-patch-bundle/commit/002f3d5f611018b75824757e5f951e41ebde0116))
+
 ## [1.8.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0...v1.8.0-dev.1) (2026-12-16)
 
 ### ✨ New Features

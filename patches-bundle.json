@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T23:52:18",
-  "description": "## [1.8.0-dev.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0...v1.8.0-dev.1) (2026-12-16)\n\n### ✨ New Features\n\n* **obdeleven:** unlock PRO on both installed OBDeleven apps ([c427b7d](https://github.com/Parideboy/morphe-patch-bundle/commit/c427b7d4aea1ea8b851bb4aa36520f4942a4ff25))",
-  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.8.0-dev.1/patches-1.8.0-dev.1.mpp",
+  "created_at": "2026-12-17T00:21:27",
+  "description": "## [1.8.0-dev.2](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-17)\n\n### ✨ New Features\n\n* **obdeleven:** drop the legacy patches, ship the mount module ([002f3d5](https://github.com/Parideboy/morphe-patch-bundle/commit/002f3d5f611018b75824757e5f951e41ebde0116))",
+  "download_url": "https://github.com/Parideboy/morphe-patch-bundle/releases/download/v1.8.0-dev.2/patches-1.8.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.8.0-dev.1"
+  "version": "1.8.0-dev.2"
 }
