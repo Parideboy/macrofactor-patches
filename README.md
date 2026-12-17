@@ -168,24 +168,28 @@ clean.
 tokens unchanged — a plain re-signed APK works too, but it loses both and stops receiving Play
 updates.
 
-The module is the same one Morphe Manager generates for a root install; this copy is the template
-with the package name and paths filled in. It needs two files that are not in git (they are build
-outputs, ~120 MB):
+The two APKs it mounts are not in git (build outputs, ~116 MB). Add them to the module folder
+before flashing:
 
-- `com.voltasit.obdeleven.apk` — the patched base APK (`./gradlew :patches:test -Papk=<base.apk>
-  -Pmpp=<bundle>.mpp -Pdump=<out.apk>`)
-- `com.voltasit.obdeleven-stock.apk` — the untouched Play base APK, pulled with
-  `pm path com.voltasit.obdeleven`
+- `com.voltasit.obdeleven.apk` — the patched base APK, 0.108.0
+  (`./gradlew :patches:test -Papk=<base.apk> -Pmpp=<bundle>.mpp -Pdump=<out.apk>`)
+- `com.voltasit.obdeleven-stock.apk` — the untouched Play base, same version (`pm path`)
 
-Drop both into the module folder, zip it, flash in KernelSU/Magpie and reboot; `stock-paths.txt`
-is rewritten at install time by Manager, so a hand-made module resolves the installed path itself.
-`service.sh` re-applies the mount per process on every boot (Treat Wheel hides it from other apps)
-and reports failures through the module description / `action.sh`.
+Install: push the folder to `/data/adb/modules/obdeleven-premium` (KernelSU picks it up), or drop the
+APKs into `obdeleven-premium.zip` and flash that from KernelSU → Modules. Then reboot.
 
-`com.voltasit.obdeleven.basic` (the legacy app) has **no** patch and no module on purpose: it is
-PairIP-wrapped, and a re-signed build dies with `SIGSEGV` in `libpairipcore.so` even when its dex is
-left untouched — the wrapper rejects the certificate, not just the bytecode. Mounting the stock
-build keeps it working; there is no local code path to unlock its plan.
+`service.sh` mounts `$module_dir/com.voltasit.obdeleven.apk` over the path it resolves from `pm path`,
+re-applies it per process on every boot (Treat Wheel hides it from other apps) and reports failures
+through the module description / `action.sh`.
+
+`com.voltasit.obdeleven.basic` (the legacy app) gets the same module under
+`modules/obdeleven-basic-premium/`, targeting that package: it mounts
+`com.voltasit.obdeleven.basic.apk` (2.18.0) over its `base.apk`. Be aware of what that buys: the build
+is PairIP-wrapped, and a re-signed APK dies with `SIGSEGV` in `libpairipcore.so` at the same
+instruction even when its dex is left untouched — the wrapper's decryptor is keyed to the original
+certificate, so the mount keeps the genuine signature visible to PackageManager (and therefore the
+backend) but does not by itself make a patched legacy build runnable. Install and troubleshooting are
+identical, module id `obdeleven-basic-premium`.
 
 ### 🛠️ Building locally
 
