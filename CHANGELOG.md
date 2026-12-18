@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## [1.8.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0...v1.8.1) (2026-12-18)
 
 ### 🐛 Bug Fixes
@@ -21,32 +20,6 @@
 ### ✨ New Features
 
 * **targapp:** support 4.10.1 and 4.10.2 ([2b7e3e0](https://github.com/Parideboy/morphe-patch-bundle/commit/2b7e3e0291c854a25ad3642f434f4e5bdf927c9c))
-=======
-## [1.8.1](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0...v1.8.1) (2026-12-18)
-
-### 🐛 Bug Fixes
-
-* **tovo:** `speedSeconds` is the time spent at each integer m/s (48 entries) — the card re-buckets into 30/50/70/90/110 km/h slices
-* **tovo:** device data wins the merge when it has as many drives as the server; the server contributes only `secondsPerCar`, `passengerSeconds`, `passengerDrives`, `change`, `joinedAt`
-* **tovo:** cache no longer freezes `streak`, `drivenToday`, `lastSeven`, `firstDay`
-
-## [1.8.0](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.7.0...v1.8.0) (2026-12-18)
-
-### ✨ New Features
-
-* **obdeleven:** unlock PRO on both installed OBDeleven apps — mount module, legacy patches removed
-* **targapp:** support 4.10.1 and 4.10.2
-
-### 🐛 Bug Fixes
-
-* **tovo:** `speedSeconds` is the time spent at each integer m/s (48 entries) — the card re-buckets into 30/50/70/90/110 km/h slices
-* **tovo:** device data wins the merge when it has as many drives as the server; the server contributes only `secondsPerCar`, `passengerSeconds`, `passengerDrives`, `change`, `joinedAt`
-* **tovo:** cache no longer freezes `streak`, `drivenToday`, `lastSeven`, `firstDay`
-
-### 🔧 Build
-
-* release workflow runs on demand only (`workflow_dispatch`), no longer on every push to `dev`
->>>>>>> ae4ae63 (fix(tovo): speedSeconds per integer m/s, device wins ties; release workflow no longer auto-runs on dev pushes)
 
 ## [1.8.0-dev.3](https://github.com/Parideboy/morphe-patch-bundle/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-17)
 
